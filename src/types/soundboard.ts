@@ -36,6 +36,7 @@ export interface SoundItem {
   retriggerOnPress?: boolean
   hasVolumeControl?: boolean
   channel?: 'primary' | 'sfx' | 'overlay'
+  disabled?: boolean
 }
 
 export interface SceneConfig {

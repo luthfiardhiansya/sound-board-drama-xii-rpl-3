@@ -26,8 +26,12 @@ export function SoundButton({
   onChangeVolume,
 }: SoundButtonProps) {
   const [isPressed, setIsPressed] = useState(false)
+  const isDisabled = Boolean(sound.disabled)
 
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+    if (isDisabled) {
+      return
+    }
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return
     }
@@ -39,9 +43,10 @@ export function SoundButton({
   }
 
   const stateClasses = [
-    isPressed ? 'is-pressed' : '',
+    isPressed && !isDisabled ? 'is-pressed' : '',
     isPlaying ? 'is-playing' : '',
     isSpriteFallback ? 'is-sprite-fallback' : '',
+    isDisabled ? 'is-disabled' : '',
   ]
     .filter(Boolean)
     .join(' ')
@@ -50,8 +55,9 @@ export function SoundButton({
 
   return (
     <div
-      className={`sound-card ${isPlaying ? 'is-playing' : ''} ${isHighlighted ? 'is-selected' : ''
-        }`}
+      className={`sound-card ${isPlaying ? 'is-playing' : ''} ${
+        isHighlighted ? 'is-selected' : ''
+      } ${isDisabled ? 'is-disabled' : ''}`}
       onPointerEnter={(event) => {
         if (event.pointerType !== 'touch') {
           onHover(sound)
@@ -68,16 +74,23 @@ export function SoundButton({
         <button
           type="button"
           className={`small-button ${stateClasses}`}
+          disabled={isDisabled}
           onPointerDown={handlePointerDown}
           onPointerUp={releasePress}
           onPointerLeave={releasePress}
           onPointerCancel={releasePress}
-          onClick={() => onPress(sound)}
-          aria-pressed={isPlaying}
+          onClick={() => {
+            if (!isDisabled) {
+              onPress(sound)
+            }
+          }}
+          aria-pressed={isDisabled ? undefined : isPlaying}
           aria-label={
-            isPlaying && !sound.stopButtonOnly
-              ? `Hentikan ${sound.name}`
-              : `Putar ${sound.name}`
+            isDisabled
+              ? `${sound.name} (belum ada sound)`
+              : isPlaying && !sound.stopButtonOnly
+                ? `Hentikan ${sound.name}`
+                : `Putar ${sound.name}`
           }
         />
       </div>
@@ -85,9 +98,17 @@ export function SoundButton({
       <button
         type="button"
         className="sound-label-btn"
-        onClick={() => onPress(sound)}
+        disabled={isDisabled}
+        onClick={() => {
+          if (!isDisabled) {
+            onPress(sound)
+          }
+        }}
       >
         <span className="sound-label">{sound.name}</span>
+        {isDisabled && (
+          <span className="sound-unavailable-badge">Belum ada sound</span>
+        )}
       </button>
 
       {isPlaying && (

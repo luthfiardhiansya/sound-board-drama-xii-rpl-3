@@ -46,8 +46,8 @@ export function SoundDescription({
   let statusClass = 'is-ready'
 
   if (!hasAudio) {
-    statusLabel = 'Cue Dialog (Teks)'
-    statusClass = 'is-ready'
+    statusLabel = sound.disabled ? 'Belum ada sound' : 'Cue Dialog (Teks)'
+    statusClass = sound.disabled ? 'is-missing' : 'is-ready'
   } else if (isPlaying) {
     statusLabel = 'Sedang diputar'
     statusClass = 'is-playing'

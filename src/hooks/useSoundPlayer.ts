@@ -228,6 +228,10 @@ export function useSoundPlayer() {
 
   const toggleSound = useCallback(
     (sound: SoundItem, sceneFolder: string) => {
+      if (sound.disabled) {
+        return
+      }
+
       if (!sound.audioPath) {
         showNotification(
           `${sound.name} (Cue Dialog)`,
