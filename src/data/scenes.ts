@@ -371,7 +371,22 @@ export const SCENES: SceneConfig[] = [
     name: 'Scene 2',
     folder: 'scene-2',
     description: 'Koleksi tombol suara untuk Scene 2',
-    sounds: createPlaceholderSceneSounds('Scene 2', 'scene-2', 4),
+    sounds: [
+      {
+        id: 'scene-2-gojin-jajanan',
+        name: 'Gojin — Jajanan',
+        category: 'Dialog Pemain',
+        character: 'Gojin',
+        audioInfo: 'Dialog Gojin (gojin_jajanan.mp4).',
+        description: 'Dialog karakter Gojin pada Scene 2 (gojin_jajanan.mp4).',
+        audioPath: resolveAudioPath('scene-2', 'gojin_jajanan.mp4'),
+        fileName: 'gojin_jajanan.mp4',
+        scene: 'Scene 2',
+        color: 'cyan',
+        hexColor: COLOR_MAP.cyan,
+      },
+      ...createPlaceholderSceneSounds('Scene 2', 'scene-2', 4),
+    ],
   },
   {
     id: 'scene-3',
