@@ -76,7 +76,7 @@ export function Header({
         </div>
 
         <div className="header-center">
-          <h1 className="page-title">Soundboard</h1>
+          <h1 className="page-tritle">Soundboard</h1>
         </div>
 
         <nav className="header-nav" aria-label="Navigasi cepat scene">

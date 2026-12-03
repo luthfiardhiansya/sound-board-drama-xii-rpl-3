@@ -117,7 +117,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
     description:
       'Bal, itu es teh kenapa mendarat mulus di atas rangkuman Kimia gue? Kalau bocor, luntur semua rumus gue!',
     color: 'cyan',
-    fileName: 'maryana-menatap-gelas.mp3',
+    fileName: 'maryana-menatap-gelas.aac',
   },
   {
     id: 'scene-1-ikbal-wajah-tanpa-dosa',
@@ -137,7 +137,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
     description:
     '(Menoleh dari kursinya) Zona merah apaan? Rawan gempa?',
     color: 'cyan',
-    fileName: 'bintang-zona.mp3',
+    fileName: 'bintang-zona.mp4',
   },
   {
     id: 'scene-1-ikbal-rawan-dijarah',
@@ -157,7 +157,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
     description:
     '(Menggeser es teh dengan dua jari, kesal) Ini meja belajar, bukan valet parking! Tugas kelompok kita udah lu sentuh belum? Besok dikumpulin.',
     color: 'cyan',
-    fileName: 'maryana-geser-gelas.mp3',
+    fileName: 'maryana-geser-gelas.aac',
   },
   {
     id: 'scene-1-ikbal-satset',
@@ -167,7 +167,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
     description:
     'Udah dong. Gue kan tipe sat-set.',
     color: 'cyan',
-    fileName: 'ikbal-satset.mp3',
+    fileName: 'ikbal-satset.mp4',
   },
   {
     id: 'scene-1-menulis',
@@ -177,7 +177,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
     description:
     '(Berhenti menulis di papan, menoleh antusias) Serius lu udah kelar? Bagian lu yang analisis bab dua, kan?',
     color: 'cyan',
-    fileName: 'rehan-nulis.mp3',
+    fileName: 'rehan-nulis.mp4',
   },
   {
   id: 'scene-1-ikbal-batin',
@@ -187,7 +187,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
   description:
     '(Mengangguk yakin, jeda 0,5 detik) Secara batin udah kelar, Han. Semua materinya udah tersusun rapi di kepala gue. Kendalanya cuma teknis: pulpen gue masih disegel dari pabrik.',
   color: 'cyan',
-  fileName: 'ikbal-secara-batin.mp3',
+  fileName: 'ikbal-secara-batin.mp4',
 },
 {
   id: 'scene-1-bintang-daftar-pustaka',
@@ -197,7 +197,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
   description:
     '(Menunjuk Ikbal) Itu mah belum mulai, Bal! Mending gue—bagian penutup udah kelar sampai daftar pustaka. Isinya tiga sumber: satu dari buku paket, satu dari artikel blog, satu lagi karangan bebas sambil berdoa guru nggak baca sampai halaman terakhir.',
   color: 'cyan',
-  fileName: 'bintang-daftar-pustaka.mp3',
+  fileName: 'bintang-daftar-pustaka.mp4',
 },
 {
   id: 'scene-1-ikbal-jalur-langit',
@@ -207,7 +207,7 @@ const SCENE_1_CUES: SceneOneCueSeed[] = [
   description:
     '(Menepuk bahu Bintang) Nah, itu dia! Usaha jalur langit, koreksi jalur pasrah.',
   color: 'cyan',
-  fileName: 'ikbal-jalur-langit.mp3',
+  fileName: 'ikbal-jalur-langit.mp4',
 },
   {
     id: 'scene-1-piano-suspense',
