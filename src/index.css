@@ -30,7 +30,7 @@ body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button {
@@ -885,6 +885,8 @@ a:focus-visible {
   gap: 16px;
   position: sticky;
   top: calc(var(--header-height) + 24px);
+  max-height: calc(100vh - var(--header-height) - 48px);
+  overflow-y: auto;
 }
 
 .description-header {
@@ -1182,6 +1184,8 @@ a:focus-visible {
 
   .description-panel {
     position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .description-meta-grid {
