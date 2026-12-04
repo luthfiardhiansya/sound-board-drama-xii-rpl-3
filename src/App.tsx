@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CharacterVolumeModal } from './components/CharacterVolumeModal'
 import { Header } from './components/Header'
 import { Sidebar } from './components/Sidebar'
 import { Soundboard } from './components/Soundboard'
@@ -14,21 +15,29 @@ export function App() {
     SCENES[0].sounds[0]?.id ?? null,
   )
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false)
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false)
 
   const spriteStatus = useSpriteStatus()
   const {
     activeSoundIds,
     volumes,
+    characterVolumes,
     missingSoundIds,
     notification,
     toggleSound,
     stopAudio,
     setSoundVolume,
+    setCharacterVolume,
+    resetCharacterVolumes,
     dismissNotification,
   } = useSoundPlayer()
 
   const activeScene =
     SCENES.find((scene) => scene.id === activeSceneId) ?? SCENES[0]
+
+  const hasCustomCharacterVolumes = Object.values(characterVolumes).some(
+    (vol) => Math.abs(vol - 1) > 0.001,
+  )
 
   const handleSelectScene = (sceneId: string) => {
     setActiveSceneId(sceneId)
@@ -55,6 +64,8 @@ export function App() {
         isMobileMenuOpen={isMobileMenuOpen}
         isPlaying={activeSoundIds.length > 0}
         onStopAudio={() => stopAudio()}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        hasCustomCharacterVolumes={hasCustomCharacterVolumes}
       />
 
       <div className="app-body">
@@ -82,6 +93,16 @@ export function App() {
           />
         </main>
       </div>
+
+      <CharacterVolumeModal
+        isOpen={isSettingsOpen}
+        activeScene={activeScene}
+        scenes={SCENES}
+        characterVolumes={characterVolumes}
+        onChangeCharacterVolume={setCharacterVolume}
+        onResetAll={resetCharacterVolumes}
+        onClose={() => setIsSettingsOpen(false)}
+      />
 
       <Toast notification={notification} onDismiss={dismissNotification} />
     </div>

@@ -138,7 +138,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
     '(Menoleh dari kursinya) Zona merah apaan? Rawan gempa?',
     color: 'cyan',
-    fileName: 'bintang-zona.mp4',
+    fileName: 'bintang-zona.mp3',
   },
   {
     id: 'scene-1-ikbal-rawan-dijarah',
@@ -168,7 +168,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
     'Udah dong. Gue kan tipe sat-set.',
     color: 'cyan',
-    fileName: 'ikbal-satset.mp4',
+    fileName: 'ikbal-satset.mp3',
   },
   {
     id: 'scene-1-menulis',
@@ -178,7 +178,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
     '(Berhenti menulis di papan, menoleh antusias) Serius lu udah kelar? Bagian lu yang analisis bab dua, kan?',
     color: 'cyan',
-    fileName: 'rehan-nulis.mp4',
+    fileName: 'rehan-nulis.mp3',
   },
   {
   id: 'scene-1-ikbal-batin',
@@ -188,7 +188,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
   description:
     '(Mengangguk yakin, jeda 0,5 detik) Secara batin udah kelar, Han. Semua materinya udah tersusun rapi di kepala gue. Kendalanya cuma teknis: pulpen gue masih disegel dari pabrik.',
   color: 'cyan',
-  fileName: 'ikbal-secara-batin.mp4',
+  fileName: 'ikbal-secara-batin.mp3',
 },
 {
   id: 'scene-1-bintang-daftar-pustaka',
@@ -198,7 +198,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
   description:
     '(Menunjuk Ikbal) Itu mah belum mulai, Bal! Mending gue—bagian penutup udah kelar sampai daftar pustaka. Isinya tiga sumber: satu dari buku paket, satu dari artikel blog, satu lagi karangan bebas sambil berdoa guru nggak baca sampai halaman terakhir.',
   color: 'cyan',
-  fileName: 'bintang-daftar-pustaka.mp4',
+  fileName: 'bintang-daftar-pustaka.mp3',
 },
 {
   id: 'scene-1-ikbal-jalur-langit',
@@ -208,32 +208,110 @@ const SCENE_1_CUES: SceneCueSeed[] = [
   description:
     '(Menepuk bahu Bintang) Nah, itu dia! Usaha jalur langit, koreksi jalur pasrah.',
   color: 'cyan',
-  fileName: 'ikbal-jalur-langit.mp4',
+  fileName: 'ikbal-jalur-langit.mp3',
 },
   {
-    id: 'scene-1-piano-suspense',
-    name: 'Piano Suspense',
-    category: 'Sound Effect + Background Music',
-    audioInfo: 'Klik layar HP dan piano tunggal yang sunyi.',
+    id: 'sorrowful reunion',
+    name: 'sorrowful reunion',
+    category: 'Background Music',
+    audioInfo: 'lagu reality club a sorrowful reunion.',
     description:
       'Salsa mengunci ponselnya sebelum menyampaikan pengumuman seleksi lomba.',
-    fileName: 'piano-suspense.mp3',
-    color: 'indigo',
+    fileName: 'reality-club.mp3',
+    color: 'light-green',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+  },
+{
+  id: 'scene-1-bintang-negur',
+  name: 'Bintang — Negur',
+  category: 'Dialog Pemain',
+  character: 'Bintang',
+  description:
+  '(Mencondongkan badan ke arah Salsa) Sal, lu dari tadi diem aja kayak manekin toko baju. Lagi chatting sama siapa sih serius amat? Sama kepsek?',
+  color: 'cyan',
+  fileName: 'Bintang negur.mp3',
+},
+{
+  id: 'scene-1-ikbal-nyeletuk',
+  name: 'Ikbal — Nyeletuk',
+  category: 'Dialog Pemain',
+  character: 'Ikbal',
+  description:
+    '(Menyeletuk santai) Bukan, lagi chat sama admin pinjol, nanya bisa gadai nilai rapor apa enggak.',
+  color: 'cyan',
+  fileName: 'ikbal nyeletuk.mp3',
+},
+{
+    id: 'scene-1-klik',
+    name: 'Layar Mati',
+    category: 'Sound Effect',
+    audioInfo: 'Layar Mati.',
+    description:
+      '(Salsa tiba-tiba mengunci layar ponselnya dengan bunyi klik keras, lalu memasukkan ponsel ke laci meja. Tawa mereka langsung terhenti. Musik ceria berganti dentingan piano tunggal yang sunyi).',
+    fileName: 'klik-hp.mp3',
+    color: 'yellow',
   },
   {
-    id: 'scene-1-salsa-pengumuman-lomba',
-    name: 'Salsa — Pengumuman Lomba',
+  id: 'scene-1-salsa-lomba',
+  name: 'Salsa — Lomba',
+  category: 'Dialog Pemain',
+  character: 'Salsa',
+  description:
+    '(Suara pelan, datar) Pengumuman seleksi lomba karya tulis tingkat provinsi barusan keluar.',
+  color: 'cyan',
+  fileName: 'Salsa lomba.mp3',
+ },
+  {
+  id: 'scene-1-maryana-antusias',
+  name: 'Maryana — Antusias',
+  category: 'Dialog Pemain',
+  character: 'Maryana',
+  description:
+    '(Matanya berbinar antusias) Wah, juara berapa lu?! Konsep lu kemarin kan niat banget!',
+  color: 'cyan',
+  fileName: 'Maryana antusias.mp3',
+  },
+  {
+    id: 'scene-1-salsa-tidak-juara',
+    name: 'Salsa — Tidak Juara',
     category: 'Dialog Pemain',
     character: 'Salsa',
     description:
-      'Salsa berbicara dengan suara pelan dan datar setelah mengunci ponselnya:\n"Pengumuman seleksi lomba karya tulis tingkat provinsi barusan keluar."',
-    color: 'pink',
-    dialogue: {
-      title: 'Salsa — Pengumuman Lomba',
-      character: 'Salsa',
-      delivery: 'Salsa berbicara dengan suara pelan dan datar:',
-      line: '"Pengumuman seleksi lomba karya tulis tingkat provinsi barusan keluar."',
-    },
+      '(Menarik napas pendek) Gue nggak juara. Gue bahkan nggak ada di daftar peserta.',
+    color: 'cyan',
+    fileName: 'Salsa Tidak juara.mp3',
+  },
+  {
+    id: 'scene-1-rehan-heran',
+    name: 'Rehan — Heran',
+    category: 'Dialog Pemain',
+    character: 'Rehan',
+    description:
+      '(Kening berkerut) Lah? Kok bisa? Eror sistem pendaftarannya?',
+    color: 'cyan',
+    fileName: 'Rehan heran.mp3',
+  },
+  {
+    id: 'scene-1-salsa-hapus-berkas',
+    name: 'Salsa — Hapus Berkas',
+    category: 'Dialog Pemain',
+    character: 'Salsa',
+    description:
+      'Bukan sistemnya yang eror. Gue yang hapus berkasnya sepuluh menit sebelum batas pengumpulan.',
+    color: 'cyan',
+    fileName: 'Salsa hapus berkas.mp3',
+  },
+  {
+    id: 'scene-1-salsa-malu',
+    name: 'Salsa — Merasa Kecil & Malu',
+    category: 'Dialog Pemain',
+    character: 'Salsa',
+    description:
+      '(Salsa berdiri perlahan dan berjalan ke depan panggung menghadap penonton, suara bergetar) Pas gue lihat cuplikan karya peserta sekolah lain di media sosial, punya gue kelihatan kecil banget... kayak tulisan anak baru belajar. Gue malu. Di rumah tiap hari ditanya mau kuliah di mana, mau jadi apa, targetnya apa.',
+    color: 'cyan',
+    fileName: 'Salsa malu.mp3',
   },
   {
     id: 'scene-1-runtuh-feby-putri',
@@ -244,6 +322,39 @@ const SCENE_1_CUES: SceneCueSeed[] = [
       'Lagu ketika Salsa melakukan solo lipsync di depan panggung, menggambarkan perasaan kecewa, minder, dan takut gagal.',
     fileName: 'runtuh-feby-putri.mp3',
     color: 'purple',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+  },
+  {
+    id: 'scene-1-maryana-terkejut',
+    name: 'Maryana — Terkejut',
+    category: 'Dialog Pemain',
+    character: 'Maryana',
+    description:
+      '(Nada suara meninggi) Lu apa?! Sal, lu begadang tiga hari buat nyusun konsep itu! Kenapa dihapus?!',
+    color: 'cyan',
+    fileName: 'Maryana terkejut.mp3',
+  },
+  {
+    id: 'scene-1-salsa-takut-gagal',
+    name: 'Salsa — Takut Gagal',
+    category: 'Dialog Pemain',
+    character: 'Salsa',
+    description:
+      '(Berbalik menghadap Maryana) gue nggak mau gagal di depan banyak orang, Mar!',
+    color: 'cyan',
+    fileName: 'Salsa-takut-gagal.mp3',
+  },
+  {
+    id: 'scene-1-maryana-kalah-sebelum-bertanding',
+    name: 'Maryana — Kalah Sebelum Bertanding',
+    category: 'Dialog Pemain',
+    character: 'Maryana',
+    description:
+      'Justru karena lu nggak ngirim, lu otomatis kalah sebelum bertanding! Di dunia ini nggak ada tempat buat orang yang ragu-ragu, Sal! Kalau kita nggak kelihatan siap dari awal, orang bakal nganggep kita nggak mampu!',
+    color: 'cyan',
+    fileName: 'maryana-kalah-sebelum-bertanding.mp3',
   },
   {
     id: 'scene-1-tutur-batin-yura-yunita',
@@ -253,7 +364,10 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
       'Lagu ketika konflik antara Salsa dan Maryana memuncak. Keduanya melakukan lipsync dengan ekspresi emosional.',
     fileName: 'tutur-batin-yura-yunita.mp3',
-    color: 'red',
+    color: 'pink',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
   },
   {
     id: 'scene-1-cymbal-stop',
@@ -271,14 +385,19 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Rehan',
     description:
-      'Rehan berbicara tegas tetapi suaranya bergetar untuk melerai Salsa dan Maryana:\n"Cukup! Kalian berdua berhenti nyalahin diri sendiri kayak gitu!"',
-    color: 'blue',
-    dialogue: {
-      title: 'Rehan — Menghentikan Pertengkaran',
-      character: 'Rehan',
-      delivery: 'Rehan berbicara tegas tetapi suaranya bergetar:',
-      line: '"Cukup! Kalian berdua berhenti nyalahin diri sendiri kayak gitu!"',
-    },
+      '(Suara tegas tapi bergetar) Cukup! Kalian berdua berhenti nyalahin diri sendiri kayak gitu! (Menarik napas panjang, menunjuk papan tulis) Lu pikir gue yang tiap hari nulis target di papan ini nggak panik? Tiap malem gue susah tidur mikirin gimana kalau pilihan gue salah. Gue cuma pura-pura tenang karena kalau ketua kelasnya ikut tumbang, kelas ini mau pegangan ke siapa?',
+    color: 'cyan',
+    fileName: 'Rehan menghentikan pertengkaran.mp3',
+  },
+  {
+    id: 'scene-1-maryana-capek',
+    name: 'Maryana — Capek & Takut Kecewa',
+    category: 'Dialog Pemain',
+    character: 'Maryana',
+    description:
+      '(Suaranya melemah, menunduk memegang ujung meja) Gue juga capek, Han... Gue belajar tiap malem sampe mata panda gini bukan karena gue pinter. Gue cuma takut kalau nilai gue turun sedikit aja, orang tua gue kecewa.',
+    color: 'cyan',
+    fileName: 'Maryana capek.mp3',
   },
   {
     id: 'scene-1-warm-background',
@@ -288,7 +407,119 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
       'Musik ketika Ikbal mulai mencairkan suasana dengan humor, Bintang ikut bercerita, dan ketegangan mulai menghilang.',
     fileName: 'warm-background.mp3',
-    color: 'green',
+    color: 'light-green',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+  },
+  {
+    id: 'scene-1-ikbal-penghapus',
+    name: 'Ikbal — Penghapus Papan Tulis',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description:
+      'Tahu nggak kenapa papan tulis dikasih penghapus di sebelahnya? Karena kalau salah tulis, tinggal dihapus terus dibenerin—bukan papan tulisnya yang langsung dijual kiloan ke tukang loak.',
+    color: 'cyan',
+    fileName: 'ikbal-penghapus.mp3',
+  },
+  {
+    id: 'scene-1-bintang-foto-kucing',
+    name: 'Bintang — Foto Kucing Mangap',
+    category: 'Dialog Pemain',
+    character: 'Bintang',
+    description:
+      '(Menimpali dengan gaya polos dan ekspresi serius) Bener, Sal. Lu minimal cuma ragu ngirim. Lah gue? Minggu lalu gue niat banget ngumpulin tugas rangkuman ke wali kelas lewat WA. Gue udah ngetik salam panjang lebar, "Assalamualaikum Pak, izin mengumpulkan tugas terbaik saya..." (Jeda 0,5 detik) Pas gue cek lima menit kemudian, yang kekirim malah foto kucing gue lagi mangap!',
+    color: 'cyan',
+    fileName: 'Bintang foto kucing.mp3',
+  },
+  {
+    id: 'scene-1-ikbal-tanya-wa',
+    name: 'Ikbal — Tanya Balasan WA',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description:
+      '(Wajah datar/deadpan) Terus dibales apa sama wali kelas?',
+    color: 'cyan',
+    fileName: 'Ikbal nanya.mp3',
+  },
+  {
+    id: 'scene-1-bintang-balasan-wali-kelas',
+    name: 'Bintang — Balasan Wali Kelas',
+    category: 'Dialog Pemain',
+    character: 'Bintang',
+    description:
+      'Dibales: "Bagus, Nak. Sangat menggambarkan kondisi kelas saat jam terakhir."',
+    color: 'cyan',
+    fileName: 'bintang-balasan-wali-kelas.mp3',
+  },
+  {
+    id: 'scene-1-ikbal-kucing-masuk-kelas',
+    name: 'Ikbal — Kucing Masuk Kelas',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description:
+      '(Melirik Bintang) Kalau kucing lu dapet nilai A, semester depan suruh dia aja yang masuk kelas gantiin lu, Tang.',
+    color: 'cyan',
+    fileName: 'Ikbal kucing.mp3',
+  },
+  {
+    id: 'scene-1-maryana-minta-maaf',
+    name: 'Maryana — Minta Maaf',
+    category: 'Dialog Pemain',
+    character: 'Maryana',
+    description:
+      '(Mendekati Salsa dan menepuk bahunya singkat) Maaf, Sal. Gue tadi ngegas ke lu, padahal sebenarnya gue lagi marah sama diri gue sendiri yang terlalu takut bikin kesalahan.',
+    color: 'cyan',
+    fileName: 'Maryana maaf.mp3',
+  },
+  {
+    id: 'scene-1-salsa-folder-sampah',
+    name: 'Salsa — Berkas di Folder Sampah',
+    category: 'Dialog Pemain',
+    character: 'Salsa',
+    description:
+      '(Menghela napas lega, melirik ke arah laci mejanya dengan mata berbinar) Untungnya... berkas lombanya masih ada di folder sampah ponsel gue. Belum gue hapus permanen.',
+    color: 'cyan',
+    fileName: 'Salsa folder sampah.mp3',
+  },
+  {
+    id: 'scene-1-ikbal-plot-twist',
+    name: 'Ikbal — Plot Twist',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description:
+      '(Langsung ceria, menepuk tangan keras) Nah! Itu baru namanya plot twist! Buruan pulihin sekarang, kirim buat gelombang kedua!',
+    color: 'cyan',
+    fileName: 'Ikbal plot twist.mp3',
+  },
+  {
+    id: 'scene-1-bintang-makan-makan',
+    name: 'Bintang — Makan-Makan',
+    category: 'Dialog Pemain',
+    character: 'Bintang',
+    description:
+      '(Berdiri antusias) Kalau menang, kita makan-makan!',
+    color: 'cyan',
+    fileName: 'Bintang makan makan.mp3',
+  },
+  {
+    id: 'scene-1-ikbal-kalau-kalah',
+    name: 'Ikbal — Kalau Kalah?',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description: 'Kalau kalah?',
+    color: 'cyan',
+    fileName: 'Ikbal kalau kalah.mp3',
+  },
+  {
+    id: 'scene-1-rehan-tetap-dirayakan',
+    name: 'Rehan — Tetap Dirayakan',
+    category: 'Dialog Pemain',
+    character: 'Rehan',
+    description:
+      '(Tersenyum mantap) Tetap kita rayain. Minimal lu udah berani nekan tombol kirim.',
+    color: 'cyan',
+    fileName: 'Rehan tetap di rayakan.mp3',
   },
   {
     id: 'scene-1-tujuh-belas-tulus',
@@ -298,7 +529,30 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     description:
       'Lagu penutup ketika Salsa, Maryana, Rehan, Ikbal, dan Bintang berdiri membentuk setengah lingkaran dan melakukan lipsync bersama.',
     fileName: 'tujuh-belas-tulus.mp3',
+    color: 'blue',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+  },
+  {
+    id: 'scene-1-ikbal-callback-es-teh',
+    name: 'Ikbal — Callback Es Teh',
+    category: 'Dialog Pemain',
+    character: 'Ikbal',
+    description:
+      '(Menutup lagu dengan celetukan santai sambil mengangkat gelas es tehnya — callback ke bit awal) Setuju! Tapi traktirannya nanti jangan numpang di meja orang kayak es teh gue tadi—harus beli masing-masing!',
     color: 'cyan',
+    fileName: 'Ikbal callback es teh.mp3',
+  },
+  {
+    id: 'scene-1-maryana-bayar-sendiri',
+    name: 'Maryana — Bayar Sendiri-Sendiri',
+    category: 'Dialog Pemain',
+    character: 'Maryana',
+    description:
+      '(Menggeleng sambil tersenyum) Ujung-ujungnya tetap bayar sendiri-sendiri.',
+    color: 'cyan',
+    fileName: 'Maryana bayar sendiri.mp3',
   },
   {
     id: 'scene-1-transition-piano',
@@ -309,6 +563,9 @@ const SCENE_1_CUES: SceneCueSeed[] = [
       'Musik transisi ketika seluruh pemain meninggalkan panggung, properti dipindahkan, dan panggung dipersiapkan untuk Scene 2.',
     fileName: 'transition-piano.mp3',
     color: 'white',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
   },
 ]
 
@@ -345,7 +602,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Oke, guys. Hari ini kita review jajanan legendaris di sekitar sekolah yang katanya rating-nya bintang lima. Kita lihat apakah— (Fahmi lewat tepat di depan kamera sambil mengambil gorengan.)',
     color: 'cyan',
-    fileName: 'gojin_jajanan.mp4',
+    fileName: 'gojin_jajanan.mp3',
   },
   {
     id: 'scene-2-kamera-error-buzzer',
@@ -365,7 +622,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Mi! Lu nutup lensa lagi! Gue lagi take gaya food vlogger estetik, lu lewat bawa bola udah kayak iklan obat pegel linu! Ini take ketujuh gagal gara-gara lu!',
     color: 'cyan',
-    fileName: 'gojin-mii lu gak pake lensa lagi 1.mp4',
+    fileName: 'gojin-mii lu gak pake lensa lagi 1.mp3',
   },
   {
     id: 'scene-2-fahmi-cacing-demo',
@@ -384,7 +641,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Lu kesini mau jadi bintang tamu apa mau ngabisin aset warung ibu kantin?!',
     color: 'cyan',
-    fileName: 'gojin-lu kesini mau jadi bintang tamu 2.mp4',
+    fileName: 'gojin-lu kesini mau jadi bintang tamu 2.mp3',
   },
   {
     id: 'scene-2-fahmi-multitalenta',
@@ -419,7 +676,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Terus yang di tangan kiri lu itu apaan?',
     color: 'cyan',
-    fileName: 'Bunga 1.m4a.mp4',
+    fileName: 'Bunga 1.m4a.mp3',
   },
   {
     id: 'scene-2-fahmi-bonus-semesta',
@@ -437,7 +694,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Itu bukan bonus semesta, Mi, itu tindak kriminal ringan.',
     color: 'cyan',
-    fileName: 'Bunga 2.m4a.mp4',
+    fileName: 'Bunga 2.m4a.mp3',
   },
   {
     id: 'scene-2-dadan-hidup-enak',
@@ -447,7 +704,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Hidup lu enak banget, ya. Gue dari tadi malah kepikiran sesuatu. (Mengambil satu gorengan dari piring.)',
     color: 'cyan',
-    fileName: 'dadan-hidup lu enak yah 1.ogg',
+    fileName: 'dadan-hidup lu enak yah 1.mp3',
   },
   {
     id: 'scene-2-fahmi-bakwan-anget',
@@ -466,7 +723,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Makasih, Mi. Di saat orang lain lagi upgrade skill, minimal gue upgrade asam lambung. Bukan itu maksud gue.',
     color: 'cyan',
-    fileName: 'dadan- makasih mi 2.ogg',
+    fileName: 'dadan- makasih mi 2.mp3',
   },
   {
     id: 'scene-2-ghaizan-emang-bukan-itu',
@@ -476,7 +733,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Nah, kalau udah bilang bukan itu, berarti emang bukan itu.',
     color: 'cyan',
-    fileName: 'gojin-nah kalau udah bilang iitu 3.mp4',
+    fileName: 'gojin-nah kalau udah bilang iitu 3.mp3',
   },
   {
     id: 'scene-2-asri-selesai-ngomong',
@@ -485,7 +742,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Zan, bisa nggak kasih orang selesai ngomong dulu?',
     color: 'cyan',
-    fileName: 'Bunga 3.m4a.mp4',
+    fileName: 'Bunga 3.m4a.mp3',
   },
   {
     id: 'scene-2-ghaizan-panggung-milikmu',
@@ -494,7 +751,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Bisa. Silakan, panggung milikmu.',
     color: 'cyan',
-    fileName: 'gojin-bisa silahkan 4.mp4',
+    fileName: 'gojin-bisa silahkan 4.mp3',
   },
   {
     id: 'scene-2-dadan-ngerasa-ketinggalan',
@@ -504,7 +761,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Gue lihat teman-teman lain udah punya pencapaian. Ada yang menang lomba, keterima kampus, ikut pelatihan. Gue jadi ngerasa ketinggalan.',
     color: 'cyan',
-    fileName: 'dadan-Gue lihat teman-teman lain udah punya pencapaian 3.ogg',
+    fileName: 'dadan-Gue lihat teman-teman lain udah punya pencapaian 3.mp3',
   },
   {
     id: 'scene-2-auny-batal-upload',
@@ -548,7 +805,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Kalau menurut gue juga bagus. Gue aja kemarin nyoba gambar muka Ghaizan, hasilnya bukan mirip manusia—malah mirip penghapus papan tulis dikasih alis.',
     color: 'cyan',
-    fileName: 'Bunga 4.m4a.mp4',
+    fileName: 'Bunga 4.m4a.mp3',
   },
   {
     id: 'scene-2-ghaizan-penghapus-papan',
@@ -558,7 +815,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       '(Menoleh cepat, ekspresi tersinggung) Heh, penghapus papan tulis minimal berjasa mencerdaskan bangsa! Muka gue dosanya apa?!',
     color: 'cyan',
-    fileName: 'gojin-penghapus papan tulis.mp4',
+    fileName: 'gojin-penghapus papan tulis.mp3',
   },
   {
     id: 'scene-2-asri-diem-lu',
@@ -568,7 +825,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       '(Melempar gumpalan tisu ke arah Ghaizan) Diem lu! (Auny tertawa.)',
     color: 'cyan',
-    fileName: 'Bunga 5.m4a.mp4',
+    fileName: 'Bunga 5.m4a.mp3',
   },
   {
     id: 'scene-2-fahmi-pemain-futsal',
@@ -586,7 +843,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Ya latihan, Mi.',
     color: 'cyan',
-    fileName: 'gojin-ya latihan mi.mp4',
+    fileName: 'gojin-ya latihan mi.mp3',
   },
   {
     id: 'scene-2-fahmi-tendangan-melengkung',
@@ -604,7 +861,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Terus?',
     color: 'cyan',
-    fileName: 'Bunga 6.m4a.mp4',
+    fileName: 'Bunga 6.m4a.mp3',
   },
   {
     id: 'scene-2-fahmi-bengkel-tambal-ban',
@@ -623,7 +880,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Pantesan abang tambal bannya keluar bawa kunci inggris! Dia kira bola lu mau sekalian nambal ban dalem.',
     color: 'cyan',
-    fileName: 'gojin-pantesan abang tambal ban.mp4',
+    fileName: 'gojin-pantesan abang tambal ban.mp3',
   },
   {
     id: 'scene-2-fahmi-balik-bolanya',
@@ -641,7 +898,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Kalian gampang ngomongnya. Gue tahu nggak seharusnya bandingin diri, tapi tiap buka media sosial, rasanya semua orang lebih maju.',
     color: 'cyan',
-    fileName: 'dadan-Kalian gampang ngomongnya 4.ogg',
+    fileName: 'dadan-Kalian gampang ngomongnya 4.mp3',
   },
   {
     id: 'scene-2-secukupnya-hindia',
@@ -662,7 +919,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Karena yang muncul di layar biasanya bagian yang mau mereka tunjukin. Kita nggak tahu proses di belakangnya.',
     color: 'cyan',
-    fileName: 'Bunga 7.m4a.mp4',
+    fileName: 'Bunga 7.m4a.mp3',
   },
   {
     id: 'scene-2-ghaizan-upload-sertifikat',
@@ -672,7 +929,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Betul. Orang upload sertifikat, bukan waktu dia salah isi formulir.',
     color: 'cyan',
-    fileName: 'gojin-Betul. Orang upload sertifikat,.mp4',
+    fileName: 'gojin-Betul. Orang upload sertifikat,.mp3',
   },
   {
     id: 'scene-2-fahmi-upload-gol',
@@ -690,7 +947,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Itu pengalaman pribadi lu, jangan dijadiin teori.',
     color: 'cyan',
-    fileName: 'Bunga 8.m4a.mp4',
+    fileName: 'Bunga 8.m4a.mp3',
   },
   {
     id: 'scene-2-auny-punya-proses',
@@ -709,7 +966,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Gue cuma belum tahu apa yang bisa gue banggain. (Asri meletakkan ponsel dan menghadap Dadan.)',
     color: 'cyan',
-    fileName: 'dadan-Gue cuma belum tahu apa 5.ogg',
+    fileName: 'dadan-Gue cuma belum tahu apa 5.mp3',
   },
   {
     id: 'scene-2-asri-fotoin-catatan',
@@ -719,7 +976,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dan, lu tuh kalau ada yang kesusahan selalu mau bantu. Kemarin gue ketinggalan catatan, lu yang fotoin satu buku penuh.',
     color: 'cyan',
-    fileName: 'Bunga 9.m4a.mp4',
+    fileName: 'Bunga 9.m4a.mp3',
   },
   {
     id: 'scene-2-dadan-karena-maksa',
@@ -728,7 +985,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Dadan',
     description: 'Itu karena lu maksa.',
     color: 'cyan',
-    fileName: 'dadan-itu karena lu maksa 6.ogg',
+    fileName: 'dadan-itu karena lu maksa 6.mp3',
   },
   {
     id: 'scene-2-asri-tetap-kirim',
@@ -737,7 +994,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Tetap aja lu kirim.',
     color: 'cyan',
-    fileName: 'Bunga 10.m4a.mp4',
+    fileName: 'Bunga 10.m4a.mp3',
   },
   {
     id: 'scene-2-ghaizan-miring-45-derajat',
@@ -747,7 +1004,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Iya, walaupun hasil fotonya miring 45 derajat semua—gue bacanya sampai harus miringin kepala kayak burung hantu.',
     color: 'cyan',
-    fileName: 'gojin-walaupun hasil foto nya.mp4',
+    fileName: 'gojin-walaupun hasil foto nya.mp3',
   },
   {
     id: 'scene-2-dadan-hp-miring',
@@ -773,7 +1030,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dua-duanya lagi gue lurusin! (Tawa kecil. Ketegangan mencair.)',
     color: 'cyan',
-    fileName: 'dadan-dua duanya lagi gua lurusin 7.ogg',
+    fileName: 'dadan-dua duanya lagi gua lurusin 7.mp3',
   },
   {
     id: 'scene-2-rehat-kunto-aji',
@@ -812,7 +1069,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Bagus. Tapi jangan latihan di depan bengkel tambal ban lagi.',
     color: 'cyan',
-    fileName: 'gojin-bagus tapi jangan latihan.mp4',
+    fileName: 'gojin-bagus tapi jangan latihan.mp3',
   },
   {
     id: 'scene-2-fahmi-belajar-pengalaman',
@@ -854,7 +1111,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Nah, kalau udah upload, tag gue.',
     color: 'cyan',
-    fileName: 'gojin-nah kalau udah upload.mp4',
+    fileName: 'gojin-nah kalau udah upload.mp3',
   },
   {
     id: 'scene-2-auny-buat-apa',
@@ -871,7 +1128,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Biar gue bisa kasih dukungan.',
     color: 'cyan',
-    fileName: 'gojin-biar gua kasih dukungan.mp4',
+    fileName: 'gojin-biar gua kasih dukungan.mp3',
   },
   {
     id: 'scene-2-asri-atau-komentar',
@@ -889,7 +1146,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Tergantung hasilnya—minimal gue komen "Keren, mirip penghapus!"',
     color: 'cyan',
-    fileName: 'gojin-tergantung hasil nya sih.mp4',
+    fileName: 'gojin-tergantung hasil nya sih.mp3',
   },
   {
     id: 'scene-2-auny-nggak-jadi-tag',
@@ -907,7 +1164,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Gue mau coba ikut kegiatan yang gue minati. Daripada cuma lihat orang lain mulai.',
     color: 'cyan',
-    fileName: 'dadan-Gue mau coba ikut kegiatan 8.ogg',
+    fileName: 'dadan-Gue mau coba ikut kegiatan 8.mp3',
   },
   {
     id: 'scene-2-fahmi-mulai-dari-kecil',
@@ -933,7 +1190,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Setuju. Sekarang foto dulu. Mumpung semua masih lengkap.',
     color: 'cyan',
-    fileName: 'gojin-setuju sekarang foto dulu.mp4',
+    fileName: 'gojin-setuju sekarang foto dulu.mp3',
   },
   {
     id: 'scene-2-fahmi-belum-siap',
@@ -984,7 +1241,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description: 'Bagus. Cuma satu minusnya: Fahmi merem.',
     color: 'cyan',
-    fileName: 'gojin-bagus tapi fahmi merem.mp4',
+    fileName: 'gojin-bagus tapi fahmi merem.mp3',
   },
   {
     id: 'scene-2-fahmi-ulang',
@@ -1045,25 +1302,31 @@ function createSceneSounds(
   sceneFolder: string,
   cues: SceneCueSeed[],
   disableMissingFiles = false,
+  availableFiles?: Set<string>,
 ): SoundItem[] {
-  return cues.map((cue) => ({
-    id: cue.id,
-    name: cue.name,
-    category: cue.category,
-    character: cue.character,
-    audioInfo: cue.audioInfo,
-    description: cue.description,
-    audioPath: cue.fileName ? resolveAudioPath(sceneFolder, cue.fileName) : undefined,
-    fileName: cue.fileName,
-    scene: sceneName,
-    color: cue.color,
-    hexColor: COLOR_MAP[cue.color],
-    dialogue: cue.dialogue,
-    allowOverlay: cue.allowOverlay,
-    stopButtonOnly: cue.stopButtonOnly,
-    hasVolumeControl: cue.hasVolumeControl,
-    disabled: cue.disabled ?? (disableMissingFiles && !cue.fileName),
-  }))
+  return cues.map((cue) => {
+    const isFileMissing =
+      !cue.fileName || (availableFiles ? !availableFiles.has(cue.fileName) : false)
+
+    return {
+      id: cue.id,
+      name: cue.name,
+      category: cue.category,
+      character: cue.character,
+      audioInfo: cue.audioInfo,
+      description: cue.description,
+      audioPath: cue.fileName ? resolveAudioPath(sceneFolder, cue.fileName) : undefined,
+      fileName: cue.fileName,
+      scene: sceneName,
+      color: cue.color,
+      hexColor: COLOR_MAP[cue.color],
+      dialogue: cue.dialogue,
+      allowOverlay: cue.allowOverlay,
+      stopButtonOnly: cue.stopButtonOnly,
+      hasVolumeControl: cue.hasVolumeControl,
+      disabled: cue.disabled ?? (disableMissingFiles && isFileMissing),
+    }
+  })
 }
 
 function createPlaceholderSceneSounds(
@@ -1092,6 +1355,54 @@ function createPlaceholderSceneSounds(
   })
 }
 
+const SCENE_1_AVAILABLE_FILES = new Set([
+  'Bintang foto kucing.mp3',
+  'Bintang makan makan.mp3',
+  'Bintang negur.mp3',
+  'bintang-daftar-pustaka.mp3',
+  'bintang-zona.mp3',
+  'comedy-background.mp3',
+  'comedy-background2.mp3',
+  'evaluasi-hindia.mp3',
+  'Ikbal callback es teh.mp3',  
+  'Ikbal kalau kalah.mp3',
+  'Ikbal kucing.mp3',
+  'Ikbal nanya.mp3',
+  'ikbal nyeletuk.mp3',
+  'Ikbal plot twist.mp3',
+  'ikbal-jalur-langit.mp3',
+  'ikbal-satset.mp3',
+  'ikbal-secara-batin.mp3',
+  'klik-hp.mp3',
+  'Maryana antusias.mp3',
+  'Maryana bayar sendiri.mp3',
+  'Maryana capek.mp3',
+  'Maryana maaf.mp3',
+  'Maryana terkejut.mp3',
+  'maryana-geser-gelas.aac',
+  'maryana-menatap-gelas.aac',
+  'opening-sfx.mp3',
+  'reality-club.mp3',
+  'record-scratch.mp3',
+  'Rehan heran.mp3',
+  'Rehan menghentikan pertengkaran.mp3',
+  'Rehan tetap di rayakan.mp3',
+  'rehan-nulis.mp3',
+  'tujuh-belas-tulus.mp3',
+  'ikbal-wajah.mp3',
+  'ikbal-rawan.mp3',
+  'maryana-kalah-sebelum-bertanding.mp3',
+  'cymbal-stop.mp3',
+  'runtuh-feby-putri.mp3',
+  'tutur-batin-yura-yunita.mp3',
+  'Salsa folder sampah.mp3',
+  'Salsa hapus berkas.mp3',
+  'Salsa lomba.mp3',
+  'Salsa malu.mp3',
+  'Salsa Tidak juara.mp3',
+  'Salsa-takut-gagal.mp3',
+])
+
 export const SCENES: SceneConfig[] = [
   {
     id: 'scene-1',
@@ -1099,7 +1410,13 @@ export const SCENES: SceneConfig[] = [
     subtitle: 'The Perfect Image',
     folder: 'scene-1',
     description: 'Panel kontrol audio & dialog — Scene 1: The Perfect Image',
-    sounds: createSceneSounds('Scene 1', 'scene-1', SCENE_1_CUES),
+    sounds: createSceneSounds(
+      'Scene 1',
+      'scene-1',
+      SCENE_1_CUES,
+      true,
+      SCENE_1_AVAILABLE_FILES,
+    ),
   },
   {
     id: 'scene-2',
