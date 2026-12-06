@@ -1,0 +1,157 @@
+[1mdiff --cc src/data/scenes.ts[m
+[1mindex 019f808,20f4746..0000000[m
+[1m--- a/src/data/scenes.ts[m
+[1m+++ b/src/data/scenes.ts[m
+[36m@@@ -602,7 -345,7 +602,11 @@@[m [mconst SCENE_2_CUES: SceneCueSeed[] = [m
+      description:[m
+        'Oke, guys. Hari ini kita review jajanan legendaris di sekitar sekolah yang katanya rating-nya bintang lima. Kita lihat apakah— (Fahmi lewat tepat di depan kamera sambil mengambil gorengan.)',[m
+      color: 'cyan',[m
+[32m++<<<<<<< HEAD[m
+[32m +    fileName: 'gojin_jajanan.mp3',[m
+[32m++=======[m
+[32m+     fileName: 'gojin-oke guys.aac',[m
+[32m++>>>>>>> 65d81f775cd8ef07179f6bc0fc3fcb53c2be969a[m
+    },[m
+    {[m
+      id: 'scene-2-kamera-error-buzzer',[m
+[36m@@@ -815,7 -568,7 +829,11 @@@[m
+      description:[m
+        '(Menoleh cepat, ekspresi tersinggung) Heh, penghapus papan tulis minimal berjasa mencerdaskan bangsa! Muka gue dosanya apa?!',[m
+      color: 'cyan',[m
+[32m++<<<<<<< HEAD[m
+[32m +    fileName: 'gojin-penghapus papan tulis.mp3',[m
+[32m++=======[m
+[32m+     fileName: 'gojin-heh penghapush papan tulis.aac',[m
+[32m++>>>>>>> 65d81f775cd8ef07179f6bc0fc3fcb53c2be969a[m
+    },[m
+    {[m
+      id: 'scene-2-asri-diem-lu',[m
+[36m@@@ -1302,107 -1657,27 +1922,110 @@@[m [mfunction createSceneSounds[m
+    sceneFolder: string,[m
+    cues: SceneCueSeed[],[m
+    disableMissingFiles = false,[m
+[32m +  availableFiles?: Set<string>,[m
+  ): SoundItem[] {[m
+[31m -  return cues.map((cue) => ({[m
+[31m -    id: cue.id,[m
+[31m -    name: cue.name,[m
+[31m -    category: cue.category,[m
+[31m -    character: cue.character,[m
+[31m -    audioInfo: cue.audioInfo,[m
+[31m -    description: cue.description,[m
+[31m -    audioPath: cue.fileName ? resolveAudioPath(sceneFolder, cue.fileName) : undefined,[m
+[31m -    fileName: cue.fileName,[m
+[31m -    scene: sceneName,[m
+[31m -    color: cue.color,[m
+[31m -    hexColor: COLOR_MAP[cue.color],[m
+[31m -    dialogue: cue.dialogue,[m
+[31m -    allowOverlay: cue.allowOverlay,[m
+[31m -    stopButtonOnly: cue.stopButtonOnly,[m
+[31m -    hasVolumeControl: cue.hasVolumeControl,[m
+[31m -    disabled: cue.disabled ?? (disableMissingFiles && !cue.fileName),[m
+[31m -  }))[m
+[32m +  return cues.map((cue) => {[m
+[32m +    const isFileMissing =[m
+[32m +      !cue.fileName || (availableFiles ? !availableFiles.has(cue.fileName) : false)[m
+[32m +[m
+[32m +    return {[m
+[32m +      id: cue.id,[m
+[32m +      name: cue.name,[m
+[32m +      category: cue.category,[m
+[32m +      character: cue.character,[m
+[32m +      audioInfo: cue.audioInfo,[m
+[32m +      description: cue.description,[m
+[32m +      audioPath: cue.fileName ? resolveAudioPath(sceneFolder, cue.fileName) : undefined,[m
+[32m +      fileName: cue.fileName,[m
+[32m +      scene: sceneName,[m
+[32m +      color: cue.color,[m
+[32m +      hexColor: COLOR_MAP[cue.color],[m
+[32m +      dialogue: cue.dialogue,[m
+[32m +      allowOverlay: cue.allowOverlay,[m
+[32m +      stopButtonOnly: cue.stopButtonOnly,[m
+[32m +      hasVolumeControl: cue.hasVolumeControl,[m
+[32m +      disabled: cue.disabled ?? (disableMissingFiles && isFileMissing),[m
+[32m +    }[m
+[32m +  })[m
+  }[m
+  [m
+[32m++<<<<<<< HEAD[m
+[32m +function createPlaceholderSceneSounds([m
+[32m +  sceneName: string,[m
+[32m +  sceneFolder: string,[m
+[32m +  colorOffset: number,[m
+[32m +  count = 10,[m
+[32m +): SoundItem[] {[m
+[32m +  return Array.from({ length: count }, (_, index) => {[m
+[32m +    const number = index + 1[m
+[32m +    const name = `suara${number}`[m
+[32m +    const fileName = `${name}.mp3`[m
+[32m +    const color = COLOR_ROTATION[(index + colorOffset) % COLOR_ROTATION.length][m
+[32m +[m
+[32m +    return {[m
+[32m +      id: `${sceneFolder}-${name}`,[m
+[32m +      name,[m
+[32m +      category: 'Audio Cue',[m
+[32m +      description: `Ini adalah contoh yang ke ${number} dalam ini itu yang itu huiabjjgahwlkgshdbhjsc`,[m
+[32m +      audioPath: resolveAudioPath(sceneFolder, fileName),[m
+[32m +      fileName,[m
+[32m +      scene: sceneName,[m
+[32m +      color,[m
+[32m +      hexColor: COLOR_MAP[color],[m
+[32m +    }[m
+[32m +  })[m
+[32m +}[m
+[32m +[m
+[32m +const SCENE_1_AVAILABLE_FILES = new Set([[m
+[32m +  'Bintang foto kucing.mp3',[m
+[32m +  'Bintang makan makan.mp3',[m
+[32m +  'Bintang negur.mp3',[m
+[32m +  'bintang-daftar-pustaka.mp3',[m
+[32m +  'bintang-zona.mp3',[m
+[32m +  'comedy-background.mp3',[m
+[32m +  'comedy-background2.mp3',[m
+[32m +  'evaluasi-hindia.mp3',[m
+[32m +  'Ikbal callback es teh.mp3',  [m
+[32m +  'Ikbal kalau kalah.mp3',[m
+[32m +  'Ikbal kucing.mp3',[m
+[32m +  'Ikbal nanya.mp3',[m
+[32m +  'ikbal nyeletuk.mp3',[m
+[32m +  'Ikbal plot twist.mp3',[m
+[32m +  'ikbal-jalur-langit.mp3',[m
+[32m +  'ikbal-satset.mp3',[m
+[32m +  'ikbal-secara-batin.mp3',[m
+[32m +  'klik-hp.mp3',[m
+[32m +  'Maryana antusias.mp3',[m
+[32m +  'Maryana bayar sendiri.mp3',[m
+[32m +  'Maryana capek.mp3',[m
+[32m +  'Maryana maaf.mp3',[m
+[32m +  'Maryana terkejut.mp3',[m
+[32m +  'maryana-geser-gelas.aac',[m
+[32m +  'maryana-menatap-gelas.aac',[m
+[32m +  'opening-sfx.mp3',[m
+[32m +  'reality-club.mp3',[m
+[32m +  'record-scratch.mp3',[m
+[32m +  'Rehan heran.mp3',[m
+[32m +  'Rehan menghentikan pertengkaran.mp3',[m
+[32m +  'Rehan tetap di rayakan.mp3',[m
+[32m +  'rehan-nulis.mp3',[m
+[32m +  'tujuh-belas-tulus.mp3',[m
+[32m +  'ikbal-wajah.mp3',[m
+[32m +  'ikbal-rawan.mp3',[m
+[32m +  'maryana-kalah-sebelum-bertanding.mp3',[m
+[32m +  'cymbal-stop.mp3',[m
+[32m +  'runtuh-feby-putri.mp3',[m
+[32m +  'tutur-batin-yura-yunita.mp3',[m
+[32m +  'Salsa folder sampah.mp3',[m
+[32m +  'Salsa hapus berkas.mp3',[m
+[32m +  'Salsa lomba.mp3',[m
+[32m +  'Salsa malu.mp3',[m
+[32m +  'Salsa Tidak juara.mp3',[m
+[32m +  'Salsa-takut-gagal.mp3',[m
+[32m +])[m
+[32m +[m
+[32m++=======[m
+[32m++>>>>>>> 65d81f775cd8ef07179f6bc0fc3fcb53c2be969a[m
+  export const SCENES: SceneConfig[] = [[m
+    {[m
+      id: 'scene-1',[m

@@ -53,6 +53,7 @@ interface SceneCueSeed {
   allowOverlay?: boolean
   stopButtonOnly?: boolean
   hasVolumeControl?: boolean
+  loop?: boolean
   disabled?: boolean
 }
 
@@ -109,6 +110,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-1-maryana-menatap-gelas',
@@ -222,6 +224,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
 {
   id: 'scene-1-bintang-negur',
@@ -325,6 +328,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-1-maryana-terkejut',
@@ -368,6 +372,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-1-cymbal-stop',
@@ -411,6 +416,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-1-ikbal-penghapus',
@@ -533,6 +539,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-1-ikbal-callback-es-teh',
@@ -566,6 +573,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
 ]
 
@@ -580,6 +588,10 @@ const SCENE_2_CUES: SceneCueSeed[] = [
       'Lagu pembuka Scene 2 dengan fade-in 1 detik setelah narasi penutup Scene 1. Ghaizan melakukan lipsync ceria sambil mengarahkan kamera ponsel ke piring gorengan; musik mengecil menjadi instrumental akustik santai saat Ghaizan mulai berbicara.',
     fileName: 'pandangan-pertama-ran.mp3',
     color: 'blue',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-2-acoustic-background',
@@ -593,6 +605,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-2-ghaizan-review-jajanan',
@@ -924,6 +937,10 @@ const SCENE_2_CUES: SceneCueSeed[] = [
       'Musik akustik santai berhenti. Dadan berdiri melangkah setengah langkah ke depan meja dan melakukan solo lipsync dengan ekspresi lelah membandingkan diri di media sosial, sementara Asri, Auny, Ghaizan, dan Fahmi mendengarkan dengan empati.',
     fileName: 'secukupnya-hindia.mp3',
     color: 'purple',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-2-asri-muncul-di-layar',
@@ -1060,6 +1077,10 @@ const SCENE_2_CUES: SceneCueSeed[] = [
       'Asri, Auny, dan Dadan melakukan lipsync bersama dengan bahu perlahan rileks; Fahmi dan Ghaizan mengangguk mengikuti irama. Musik kemudian mengecil menjadi underscoring piano hangat.',
     fileName: 'rehat-kunto-aji.mp3',
     color: 'green',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-2-auny-terlalu-sibuk-lihat',
@@ -1107,7 +1128,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Belajar, tapi besok diulang lagi.',
     color: 'cyan',
-    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mpeg',
+    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mp3',
   },
   {
     id: 'scene-2-fahmi-konsisten',
@@ -1162,7 +1183,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Atau komentar?',
     color: 'cyan',
-    fileName: 'bunga-dukungan atau komentar.mpeg',
+    fileName: 'bunga-dukungan atau komentar.mp3',
   },
   {
     id: 'scene-2-ghaizan-tergantung-hasil',
@@ -1210,7 +1231,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dan jangan lupa, kalau teman berhasil, kita bisa ikut senang tanpa merasa diri kita jadi kurang.',
     color: 'cyan',
-    fileName: 'bunga-dan jangan lupa.mpeg',
+    fileName: 'bunga-dan jangan lupa.mp3',
   },
   {
     id: 'scene-2-ghaizan-foto-dulu',
@@ -1238,7 +1259,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dari tadi lu paling siap kalau urusan kamera—sampai take orang lu tutupin.',
     color: 'cyan',
-    fileName: 'bunga-dari tadi lu yang paling siap.mpeg',
+    fileName: 'bunga-dari tadi lu yang paling siap.mp3',
   },
   {
     id: 'scene-2-fahmi-pilih-sisi-terbaik',
@@ -1304,31 +1325,10 @@ const SCENE_2_CUES: SceneCueSeed[] = [
       'Kelima pemain berpose ulang dan saling merangkul menghadap penonton untuk lipsync penuh semangat, lalu berjalan keluar sisi kiri panggung sambil bergaya di depan kamera vlog Ghaizan.',
     fileName: 'ingatlah-hari-ini-project-pop.mp3',
     color: 'yellow',
-  },
-  {
-    id: 'scene-2-transition-piano-pop',
-    name: 'Transition Piano ke Pop Enerjik',
-    category: 'Background Music',
-    audioInfo: 'Underscoring transisi piano ke pop enerjik (10 detik).',
-    description:
-      'Tim logistik merapikan properti kedai menjadi area selasar sekolah tanpa menutup tirai. Lampu sorot mengarah ke Andra.',
-    fileName: 'transition-piano-pop.mp3',
-    color: 'white',
-  },
-  {
-    id: 'scene-2-andra-narator',
-    name: 'Andra — Narator Penutup',
-    category: 'Dialog Pemain',
-    character: 'Andra',
-    description:
-      'Andra (Narator) menutup Adegan 2 sebelum lampu panggung meredup 2 detik menuju Adegan 3 — Finding My Way:\n"Mereka mulai mengerti bahwa media sosial hanya menampilkan sebagian cerita. Pencapaian orang lain tidak menghapus nilai dari perjalanan mereka sendiri."',
-    color: 'indigo',
-    dialogue: {
-      title: 'Andra — Narator Penutup Scene 2',
-      character: 'Andra (Narator)',
-      delivery: 'Lampu sorot mengarah ke Andra di selasar sekolah:',
-      line: '"Mereka mulai mengerti bahwa media sosial hanya menampilkan sebagian cerita. Pencapaian orang lain tidak menghapus nilai dari perjalanan mereka sendiri."',
-    },
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
 ]
 
@@ -1341,7 +1341,12 @@ const SCENE_3_CUES: SceneCueSeed[] = [
       'Zona Nyaman oleh Fourtwnty (Reff pertama, fade-in 1 detik, durasi ± 40 detik).',
     description:
       'Lampu menyala hangat di area selasar/bangku taman sekolah. Alifhia dan Jahran berbincang santai di bangku kanan, Lintang memutar kubus Rubik di bangku kiri, M Galih duduk bingung menatap langit-langit. Menjelang akhir Reff, Alqe masuk bergaya pemeran sinetron.',
+    fileName: 'zona-nyaman.mp3',
     color: 'blue',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-3-sfx-dramatis-petir',
@@ -1350,6 +1355,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     audioInfo: 'Efek suara dramatis singkat / petir sinetron.',
     description:
       'Musik Zona Nyaman memudar, digantikan efek suara dramatis singkat saat Alqe berhenti di tengah panggung sambil menatap jauh ke depan.',
+    fileName: 'sfx-dramatis-petir.mp3',
     color: 'red',
   },
   {
@@ -1359,10 +1365,12 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     audioInfo: 'Petikan gitar santai mengiringi dialog di selasar.',
     description:
       'Musik latar petikan gitar santai setelah SFX petir sinetron mengiringi percakapan M Galih, Alqe, Lintang, Jahran, dan Alifhia hingga sebelum lagu Perahu Kertas.',
+    fileName: 'underscoring-pop-santai.mp3',
     color: 'light-green',
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-3-alqe-persimpangan-hidup',
@@ -1372,7 +1380,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Suara berat penuh penghayatan) Kadang hidup membawa kita ke persimpangan yang tak pernah kita duga...',
     color: 'cyan',
-    fileName: 'alqe-kadang hidup.mp4',
+    fileName: 'alqe-kadang hidup.mp3',
   },
   {
     id: 'scene-3-alifhia-pindah-selasar',
@@ -1381,6 +1389,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alifhia',
     description:
       '(Menoleh datar) Qe, kita cuma pindah jam istirahat dari kantin ke selasar.',
+    fileName: 'alifhia-pindah-selasar.mp3',
     color: 'cyan',
   },
   {
@@ -1390,6 +1399,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Jahran',
     description:
       'Biarin, Fhi. Lagi latihan buat audisi pemeran utama sinetron azab.',
+    fileName: 'jahran-audisi-sinetron.mp3',
     color: 'cyan',
   },
   {
@@ -1398,6 +1408,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'M Galih',
     description: 'Pemeran utama tapi telat ngumpul lima belas menit.',
+    fileName: 'galih-telat-15-menit.mp3',
     color: 'cyan',
   },
   {
@@ -1408,7 +1419,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Menoleh sambil berkacak pinggang) Kalian ini nggak punya apresiasi terhadap seni peran.',
     color: 'cyan',
-    fileName: 'alqe-kalian ini nggak.mp4',
+    fileName: 'alqe-kalian ini nggak.mp3',
   },
   {
     id: 'scene-3-lintang-hilal-tepat-waktu',
@@ -1417,6 +1428,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Lintang',
     description:
       '(Tanpa mengalihkan pandangan dari Rubik-nya) Apresiasi ada. Waktu lu datang tepat waktu aja yang belum ada hilalnya. (Semua tertawa. Alqe menghela napas dan duduk di sebelah M Galih.)',
+    fileName: 'lintang-hilal-tepat-waktu.mp3',
     color: 'cyan',
   },
   {
@@ -1426,6 +1438,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alifhia',
     description:
       'Eh, serius deh. Abis lulus nanti kalian udah kebayang mau lanjut ke mana?',
+    fileName: 'alifhia-lanjut-ke-mana.mp3',
     color: 'cyan',
   },
   {
@@ -1435,6 +1448,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Jahran',
     description:
       'Gue pengen serius di musik. Pengen bikin lagu sendiri, terus tampil di panggung beneran.',
+    fileName: 'jahran-serius-musik.mp3',
     color: 'cyan',
   },
   {
@@ -1444,6 +1458,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'M Galih',
     description:
       '(Menghela napas) Keren, Ran. Gue kalau ditanya begitu malah langsung nge-hang.',
+    fileName: 'galih-langsung-ngehang.mp3',
     color: 'cyan',
   },
   {
@@ -1453,6 +1468,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alqe',
     description:
       '(Menepuk dada dengan bangga) Kalau gue udah punya target jelas: sukses, punya rumah tingkat, kendaraan pribadi, hidup tenang.',
+    fileName: 'alqe-target-jelas.mp3',
     color: 'cyan',
   },
   {
@@ -1461,6 +1477,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Lintang',
     description: 'Bagus. Langkah pertamanya apa?',
+    fileName: 'lintang-langkah-pertama.mp3',
     color: 'cyan',
   },
   {
@@ -1470,6 +1487,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alqe',
     description:
       '(Jeda 0,5 detik, tertegun) Langkah pertama... kita bahas nanti.',
+    fileName: 'alqe-bahas-nanti.mp3',
     color: 'cyan',
   },
   {
@@ -1479,6 +1497,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alifhia',
     description:
       'Jadi targetnya udah nyampe garis finis, orangnya belum berangkat?!',
+    fileName: 'alifhia-belum-berangkat.mp3',
     color: 'cyan',
   },
   {
@@ -1488,6 +1507,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Jahran',
     description:
       'Dia udah nyetak spanduk syukuran sukses, tapi belum bikin rencana.',
+    fileName: 'jahran-spanduk-syukuran.mp3',
     color: 'cyan',
   },
   {
@@ -1496,6 +1516,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: 'Kalian nggak paham visi jangka panjang gue.',
+    fileName: 'alqe-visi-jangka-panjang.mp3',
     color: 'cyan',
   },
   {
@@ -1505,6 +1526,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'M Galih',
     description:
       'Visi boleh jauh, Qe, asal jangan lupa jalan pulang. (Mereka tertawa kecil, lalu ekspresi M Galih kembali serius.)',
+    fileName: 'galih-lupa-jalan-pulang.mp3',
     color: 'cyan',
   },
   {
@@ -1514,6 +1536,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'M Galih',
     description:
       'Tapi jujur, gue bingung banget. Gue suka banyak hal. Kadang pengen fokus di bidang desain, kadang pengen serius olahraga, kadang kepikiran buka usaha kecil-kecilan. Gue takut kalau milih satu, pilihan lain malah hilang—dan ternyata gue salah pilih.',
+    fileName: 'galih-bingung-banyak-hal.mp3',
     color: 'cyan',
   },
   {
@@ -1523,6 +1546,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Lintang',
     description:
       '(Berhenti memutar Rubik, menoleh ke M Galih) Otak lu kebanyakan buka jendela pikiran sekaligus, Mad. Yang satu nyetel lagu galau, yang satu nyetel tutorial masak, makanya macet sendiri.',
+    fileName: 'lintang-jendela-pikiran.mp3',
     color: 'cyan',
   },
   {
@@ -1532,6 +1556,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Jahran',
     description:
       '(Mengangguk pelan, ikut jujur) Gue juga kadang ragu, Lih. Gue suka banget musik, tapi takut kalau nanti dijadiin kerjaan utama, gue malah kehilangan kesenangannya.',
+    fileName: 'jahran-takut-hilang-senang.mp3',
     color: 'cyan',
   },
   {
@@ -1541,6 +1566,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alifhia',
     description:
       '(Tersenyum hangat) Gue juga belum tahu persis kerja di bidang apa nanti. Yang gue tahu, gue seneng kerja yang ketemu dan bantu banyak orang. Nggak semua orang harus punya peta lengkap dari awal, Lih—kadang cukup tahu arah pertama.',
+    fileName: 'alifhia-arah-pertama.mp3',
     color: 'cyan',
   },
   {
@@ -1551,6 +1577,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
       'Perahu Kertas oleh Maudy Ayunda (Crossfade Pre-Chorus hingga selesai Reff pertama, durasi ± 45 detik).',
     description:
       'M Galih, Jahran, dan Alifhia melakukan lipsync penuh keyakinan tentang keberanian melajukan mimpi dan percaya pada proses diri sendiri. Alqe dan Lintang menyimak sambil memberi gestur dukungan.',
+    fileName: 'perahu-kertas.mp3',
     color: 'purple',
   },
   {
@@ -1560,10 +1587,12 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     audioInfo: 'Petikan gitar akustik ringan.',
     description:
       'Musik Perahu Kertas memudar menjadi petikan gitar akustik ringan mengiringi dialog Lintang, Alqe, M Galih, Alifhia, dan Jahran.',
+    fileName: 'underscoring-akustik-hangat.mp3',
     color: 'light-green',
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-3-lintang-lihat-rubik',
@@ -1572,6 +1601,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Lintang',
     description:
       '(Mengangkat kubus Rubik-nya yang sudah tersusun rapi) Lihat Rubik ini. Nggak pernah langsung jadi dalam satu kali putar. Harus dicoba geser satu sisi dulu—kalau salah, tinggal putar balik dan evaluasi.',
+    fileName: 'lintang-lihat-rubik.mp3',
     color: 'cyan',
   },
   {
@@ -1581,6 +1611,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Alqe',
     description:
       '(Langsung menyahut gaya) Nah! Coba dulu aja! Kalau nggak cocok, tinggal evaluasi!',
+    fileName: 'alqe-coba-dulu-aja.mp3',
     color: 'cyan',
   },
   {
@@ -1589,6 +1620,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Lintang',
     description: '(Wajah datar/deadpan) Tumben kalimat lu bener, Qe.',
+    fileName: 'lintang-tumben-bener.mp3',
     color: 'cyan',
   },
   {
@@ -1597,6 +1629,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: 'Ilmu boleh minjem, asal jangan pulpen kesayangan.',
+    fileName: 'alqe-jangan-pulpen.mp3',
     color: 'cyan',
   },
   {
@@ -1606,6 +1639,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Lintang',
     description:
       'Pulpen gue juga nolak kalau lu yang pegang. (Semua tertawa lepas.)',
+    fileName: 'lintang-pulpen-nolak.mp3',
     color: 'cyan',
   },
   {
@@ -1615,6 +1649,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'M Galih',
     description:
       '(Berdiri mantap) Oke, fix! Minggu ini gue fokus nyoba satu hal dulu—ikut proyek desain bareng teman-teman. Nggak cuma dipikirin di kepala doang.',
+    fileName: 'galih-proyek-desain.mp3',
     color: 'cyan',
   },
   {
@@ -1623,6 +1658,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: 'Gue juga malem ini langsung bikin jadwal rencana hidup!',
+    fileName: 'alqe-jadwal-rencana-hidup.mp3',
     color: 'cyan',
   },
   {
@@ -1631,6 +1667,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alifhia',
     description: 'Malem ini beneran?',
+    fileName: 'alifhia-malem-ini-beneran.mp3',
     color: 'cyan',
   },
   {
@@ -1639,6 +1676,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: 'Iya!',
+    fileName: 'alqe-iya.mp3',
     color: 'cyan',
   },
   {
@@ -1648,6 +1686,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     character: 'Jahran',
     description:
       'Janji jangan cuma bikin judul halamannya doang di buku tulis, Qe!',
+    fileName: 'jahran-judul-halaman.mp3',
     color: 'cyan',
   },
   {
@@ -1656,6 +1695,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: '(Kaget menunjuk Jahran) Kok kalian tahu kebiasaan gue?!',
+    fileName: 'alqe-tahu-kebiasaan.mp3',
     color: 'cyan',
   },
   {
@@ -1666,7 +1706,12 @@ const SCENE_3_CUES: SceneCueSeed[] = [
       'Laskar Pelangi oleh Nidji (Bagian Reff penuh pertama hingga akhir bait Reff, durasi ± 50 detik).',
     description:
       'Kelima pemain Scene 3 melakukan lipsync penuh energi. Di pertengahan lagu, seluruh pemain Scene 1 dan Scene 2 masuk dari sisi kiri dan kanan panggung membentuk formasi setengah lingkaran besar.',
+    fileName: 'laskar-pelangi.mp3',
     color: 'green',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-3-underscoring-piano-emosional',
@@ -1675,25 +1720,8 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     audioInfo: 'Iringan piano lembut.',
     description:
       'Musik Laskar Pelangi mengecil menjadi iringan piano lembut saat lampu sorot mengarah ke Andra.',
+    fileName: 'underscoring-piano-emosional.mp3',
     color: 'white',
-    allowOverlay: true,
-    stopButtonOnly: true,
-    hasVolumeControl: true,
-  },
-  {
-    id: 'scene-3-andra-narator',
-    name: 'Andra — Narator Penutup',
-    category: 'Dialog Pemain',
-    character: 'Andra',
-    description:
-      'Andra (Narator) menutup Adegan 3 sebelum lampu panggung menyala penuh menuju Adegan 4 — We Are Not Alone (Finale):\n"Ada yang mengejar kesempurnaan, ada yang sibuk membandingkan diri, dan ada yang masih mencari arah. Perjalanan mereka berbeda, tetapi semuanya sedang belajar menerima diri sendiri. Menemukan jati diri bukan perlombaan—tidak ada yang harus paling cepat punya jawaban. Kita boleh berubah, boleh mencoba lagi, dan boleh berjalan bersama."',
-    color: 'indigo',
-    dialogue: {
-      title: 'Andra — Narator Penutup Scene 3',
-      character: 'Andra (Narator)',
-      delivery: 'Suara hangat, penuh penekanan di bawah sorotan lampu:',
-      line: '"Ada yang mengejar kesempurnaan, ada yang sibuk membandingkan diri, dan ada yang masih mencari arah. Perjalanan mereka berbeda, tetapi semuanya sedang belajar menerima diri sendiri. Menemukan jati diri bukan perlombaan—tidak ada yang harus paling cepat punya jawaban. Kita boleh berubah, boleh mencoba lagi, dan boleh berjalan bersama."',
-    },
   },
 ]
 
@@ -1705,10 +1733,12 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     audioInfo: 'Iringan piano lembut hangat dan inspiratif.',
     description:
       'Melanjutkan iringan piano lembut setelah narasi penutup Scene 3 dari Andra. Lampu panggung menyala terang dan hangat dengan formasi 15 pemain setengah lingkaran besar.',
+    fileName: 'underscoring-piano-hangat.mp3',
     color: 'white',
     allowOverlay: true,
     stopButtonOnly: true,
     hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-4-salsa-nyusun-ulang',
@@ -1717,6 +1747,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Salsa',
     description:
       '(Menoleh ke arah Dadan dan Galih dengan senyum lega) Jadi, ternyata nggak cuma gue yang masih nyusun ulang rencana masa depan.',
+    fileName: 'salsa-nyusun-ulang.mp3',
     color: 'cyan',
   },
   {
@@ -1725,6 +1756,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Dadan',
     description: 'Jelas. Gue aja baru mau mulai langkah pertama minggu depan.',
+    fileName: 'dadan-langkah-pertama.mp3',
     color: 'cyan',
   },
   {
@@ -1734,6 +1766,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'M Galih',
     description:
       '(Mengangkat tangan) Gue ikut daftar. Ternyata bingungnya keroyokan.',
+    fileName: 'galih-bingung-keroyokan.mp3',
     color: 'cyan',
   },
   {
@@ -1743,6 +1776,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Ikbal',
     description:
       '(Logat Betawi santai) Wah, cocok. Kita bikin grup WhatsApp baru aja khusus kalian bertiga.',
+    fileName: 'ikbal-grup-whatsapp.mp3',
     color: 'cyan',
   },
   {
@@ -1751,6 +1785,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Ghaizan',
     description: 'Nama grupnya apa?',
+    fileName: 'ghaizan-nama-grupnya.mp3',
     color: 'cyan',
   },
   {
@@ -1760,6 +1795,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Bintang',
     description:
       '(Wajah polos/deadpan, jeda 0,5 detik) "Generasi Emas 2035." Biar kalau ditanya orang tua abis lulus mau jadi apa, tinggal jawab: "Sabar Ma, lagi proses menuju keemasan."',
+    fileName: 'bintang-generasi-emas.mp3',
     color: 'cyan',
   },
   {
@@ -1769,6 +1805,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description:
       '(Menyahut datar) Masalahnya sekarang baru 2026—yang kelihatan baru generasi cemas-nya doang! (Semua pemain tertawa lepas.)',
+    fileName: 'asri-generasi-cemas.mp3',
     color: 'cyan',
   },
   {
@@ -1778,6 +1815,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Maryana',
     description:
       'Yang penting sekarang kita sadar, nggak harus sempurna buat mulai melangkah.',
+    fileName: 'maryana-nggak-harus-sempurna.mp3',
     color: 'cyan',
   },
   {
@@ -1786,6 +1824,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Auny',
     description: 'Setiap orang punya waktunya masing-masing.',
+    fileName: 'auny-punya-waktunya.mp3',
     color: 'cyan',
   },
   {
@@ -1794,6 +1833,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Fahmi',
     description: 'Nggak harus jago di hal yang sama.',
+    fileName: 'fahmi-nggak-harus-jago.mp3',
     color: 'cyan',
   },
   {
@@ -1802,6 +1842,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Jahran',
     description: 'Boleh punya mimpi yang berbeda.',
+    fileName: 'jahran-mimpi-berbeda.mp3',
     color: 'cyan',
   },
   {
@@ -1810,6 +1851,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Lintang',
     description: 'Boleh mulai dari langkah paling kecil.',
+    fileName: 'lintang-langkah-kecil.mp3',
     color: 'cyan',
   },
   {
@@ -1818,6 +1860,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alifhia',
     description: 'Boleh berubah arah setelah mencoba.',
+    fileName: 'alifhia-berubah-arah.mp3',
     color: 'cyan',
   },
   {
@@ -1826,6 +1869,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Rehan',
     description: 'Dan nggak harus ngejalanin semuanya sendirian.',
+    fileName: 'rehan-nggak-sendirian.mp3',
     color: 'cyan',
   },
   {
@@ -1834,6 +1878,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: 'Karena kita punya teman yang selalu saling ngingetin!',
+    fileName: 'alqe-saling-ngingetin.mp3',
     color: 'cyan',
   },
   {
@@ -1843,6 +1888,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Ikbal',
     description:
       '(Menunjuk Bintang dengan ekspresi serius dibuat-buat) Betul! Saling dukung, saling jaga, dan saling ngingetin—terutama ngingetin Bintang biar nggak salah kirim foto kucing lagi ke wali kelas!',
+    fileName: 'ikbal-foto-kucing.mp3',
     color: 'cyan',
   },
   {
@@ -1851,6 +1897,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Bintang',
     description: '(Kaget menunjuk diri sendiri) Lah, kok gue lagi yang kena?!',
+    fileName: 'bintang-gue-lagi.mp3',
     color: 'cyan',
   },
   {
@@ -1860,6 +1907,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Ghaizan',
     description:
       '(Menyeletuk cepat) Minimal lebih mending daripada Fahmi—latihan bola doang, yang panen rezeki malah tukang tambal ban!',
+    fileName: 'ghaizan-tukang-tambal-ban.mp3',
     color: 'cyan',
   },
   {
@@ -1869,6 +1917,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Fahmi',
     description:
       '(Wajah datar/deadpan, jeda 0,5 detik) Heh, itu namanya kontribusi nyata menggerakkan roda UMKM sekitar sekolah! (Seluruh pemain tertawa hangat. Alqe melangkah ke depan penuh penghayatan.)',
+    fileName: 'fahmi-roda-umkm.mp3',
     color: 'cyan',
   },
   {
@@ -1877,6 +1926,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     category: 'Dialog Pemain',
     character: 'Alqe',
     description: '(Suara berat) Di ujung senja perjalanan kita hari ini...',
+    fileName: 'alqe-ujung-senja.mp3',
     color: 'cyan',
   },
   {
@@ -1886,6 +1936,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Rehan',
     description:
       '(Langsung memotong cepat sebelum Alqe melanjutkan) Sebelum Alqe buka pidato tiga jam, mending kita tutup bareng-bareng! (Semua pemain tertawa singkat, lalu mengambil sikap siap menghadap penonton.)',
+    fileName: 'rehan-tutup-bareng.mp3',
     color: 'cyan',
   },
   {
@@ -1895,6 +1946,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
     character: 'Semua Pemain',
     description:
       'Seluruh 15 pemain mengucapkan serempak dengan lantang dan penuh semangat:\n"WE ARE NOT PERFECT, BUT WE ARE UNIQUE!"',
+    fileName: 'semua-tagline.mp3',
     color: 'blue',
     dialogue: {
       title: 'Semua Pemain — Tagline Penutup',
@@ -1911,6 +1963,7 @@ const SCENE_4_CUES: SceneCueSeed[] = [
       'Harta Berharga oleh Bunga Citra Lestari (Awal Verse 1 hingga selesai Reff penuh + fade-out, durasi ± 2 menit).',
     description:
       'Lagu finale saat seluruh pemain + Andra melakukan lipsync haru, membungkuk hormat bersama (Curtain Call), dan prosesi penyerahan 26 bunga (+ 1 cadangan) kepada Kepala Sekolah/Wakil Kepala Sekolah, orang tua/wali, serta kru di balik layar hingga musik selesai.',
+    fileName: 'harta-berharga.mp3',
     color: 'pink',
   },
 ]
@@ -1942,6 +1995,7 @@ function createSceneSounds(
       allowOverlay: cue.allowOverlay,
       stopButtonOnly: cue.stopButtonOnly,
       hasVolumeControl: cue.hasVolumeControl,
+      loop: cue.loop,
       disabled: cue.disabled ?? (disableMissingFiles && isFileMissing),
     }
   })
@@ -1974,6 +2028,7 @@ const SCENE_1_AVAILABLE_FILES = new Set([
   'maryana-geser-gelas.mp3',
   'maryana-menatap-gelas.mp3',
   'opening-sfx.mp3',
+  'bintang-balasan-wali-kelas.mp3',
   'reality-club.mp3',
   'record-scratch.mp3',
   'Rehan heran.mp3',
@@ -1985,6 +2040,7 @@ const SCENE_1_AVAILABLE_FILES = new Set([
   'ikbal-rawan.mp3',
   'maryana-kalah-sebelum-bertanding.mp3',
   'cymbal-stop.mp3',
+  'warm-background.mp3',
   'runtuh-feby-putri.mp3',
   'tutur-batin-yura-yunita.mp3',
   'Salsa folder sampah.mp3',

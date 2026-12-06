@@ -10,6 +10,8 @@ export interface SoundNotification {
 }
 
 const CHARACTER_VOLUMES_STORAGE_KEY = 'soundboard:character-volumes'
+const SOUND_VOLUMES_STORAGE_KEY = 'soundboard:sound-volumes'
+const SONG_LOOPS_STORAGE_KEY = 'soundboard:song-loops'
 const MAX_EXTRA_GAIN = 3
 const BACKSOUND_FADE_MS = 2000
 const FADE_TICK_MS = 40
@@ -27,9 +29,9 @@ interface SingleChannelRefs {
   setPlayingId: (id: string | null) => void
 }
 
-function loadStoredCharacterVolumes(): Record<string, number> {
+function loadStoredVolumeMap(storageKey: string): Record<string, number> {
   try {
-    const raw = window.localStorage.getItem(CHARACTER_VOLUMES_STORAGE_KEY)
+    const raw = window.localStorage.getItem(storageKey)
     if (!raw) return {}
     const parsed = JSON.parse(raw) as Record<string, unknown>
     const result: Record<string, number> = {}
@@ -44,14 +46,36 @@ function loadStoredCharacterVolumes(): Record<string, number> {
   }
 }
 
+function loadStoredSongLoops(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(SONG_LOOPS_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as Record<string, unknown>
+    const result: Record<string, boolean> = {}
+    for (const [key, val] of Object.entries(parsed)) {
+      if (typeof val === 'boolean') {
+        result[key] = val
+      }
+    }
+    return result
+  } catch {
+    return {}
+  }
+}
+
 export function useSoundPlayer() {
   const [primaryPlayingId, setPrimaryPlayingId] = useState<string | null>(null)
   const [sfxPlayingId, setSfxPlayingId] = useState<string | null>(null)
   const [overlayPlayingId, setOverlayPlayingId] = useState<string | null>(null)
-  const [volumes, setVolumes] = useState<Record<string, number>>({})
-  const [characterVolumes, setCharacterVolumes] = useState<Record<string, number>>(
-    () => loadStoredCharacterVolumes(),
+  const [volumes, setVolumes] = useState<Record<string, number>>(() =>
+    loadStoredVolumeMap(SOUND_VOLUMES_STORAGE_KEY),
   )
+  const [characterVolumes, setCharacterVolumes] = useState<Record<string, number>>(
+    () => loadStoredVolumeMap(CHARACTER_VOLUMES_STORAGE_KEY),
+  )
+  const [songLoopOverrides, setSongLoopOverrides] = useState<
+    Record<string, boolean>
+  >(() => loadStoredSongLoops())
   const [missingSoundIds, setMissingSoundIds] = useState<Record<string, boolean>>({})
   const [notification, setNotification] = useState<SoundNotification | null>(null)
 
@@ -78,8 +102,9 @@ export function useSoundPlayer() {
     null,
   )
 
-  const volumesRef = useRef<Record<string, number>>({})
+  const volumesRef = useRef<Record<string, number>>(volumes)
   const characterVolumesRef = useRef<Record<string, number>>(characterVolumes)
+  const songLoopOverridesRef = useRef<Record<string, boolean>>(songLoopOverrides)
   const toastTimerRef = useRef<number | null>(null)
 
   const getOrCreateAudioContext = useCallback((): AudioContext | null => {
@@ -191,6 +216,11 @@ export function useSoundPlayer() {
 
       const audio = new Audio(sound.audioPath)
       audio.preload = 'auto'
+      const shouldLoop =
+        sound.id in songLoopOverridesRef.current
+          ? Boolean(songLoopOverridesRef.current[sound.id])
+          : Boolean(sound.loop)
+      audio.loop = shouldLoop
 
       let graph: AudioGraphNodes | null = null
       const ctx = getOrCreateAudioContext()
@@ -413,8 +443,14 @@ export function useSoundPlayer() {
   const setSoundVolume = useCallback(
     (soundId: string, volume: number) => {
       const clamped = Math.min(MAX_EXTRA_GAIN, Math.max(0, volume))
-      volumesRef.current[soundId] = clamped
-      setVolumes((prev) => ({ ...prev, [soundId]: clamped }))
+      const next = { ...volumesRef.current, [soundId]: clamped }
+      volumesRef.current = next
+      setVolumes(next)
+      try {
+        window.localStorage.setItem(SOUND_VOLUMES_STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // ignore storage quota errors
+      }
       syncActiveVolumes()
     },
     [syncActiveVolumes],
@@ -448,6 +484,48 @@ export function useSoundPlayer() {
     }
     syncActiveVolumes()
   }, [syncActiveVolumes])
+
+  const syncActiveLoops = useCallback(() => {
+    const applyLoop = (
+      audio: HTMLAudioElement | null,
+      sound: SoundItem | null,
+    ) => {
+      if (!audio || !sound) return
+      audio.loop =
+        sound.id in songLoopOverridesRef.current
+          ? Boolean(songLoopOverridesRef.current[sound.id])
+          : Boolean(sound.loop)
+    }
+    applyLoop(primaryAudioRef.current, primarySoundRef.current)
+    applyLoop(sfxAudioRef.current, sfxSoundRef.current)
+    applyLoop(overlayAudioRef.current, overlaySoundRef.current)
+  }, [])
+
+  const setSongLoop = useCallback(
+    (soundId: string, loop: boolean) => {
+      const next = { ...songLoopOverridesRef.current, [soundId]: loop }
+      songLoopOverridesRef.current = next
+      setSongLoopOverrides(next)
+      try {
+        window.localStorage.setItem(SONG_LOOPS_STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // ignore storage quota errors
+      }
+      syncActiveLoops()
+    },
+    [syncActiveLoops],
+  )
+
+  const resetSongLoops = useCallback(() => {
+    songLoopOverridesRef.current = {}
+    setSongLoopOverrides({})
+    try {
+      window.localStorage.removeItem(SONG_LOOPS_STORAGE_KEY)
+    } catch {
+      // ignore storage errors
+    }
+    syncActiveLoops()
+  }, [syncActiveLoops])
 
   const playOnSingleChannel = useCallback(
     (sound: SoundItem, sceneFolder: string, channel: SingleChannelRefs) => {
@@ -603,6 +681,7 @@ export function useSoundPlayer() {
     activeSoundIds,
     volumes,
     characterVolumes,
+    songLoopOverrides,
     missingSoundIds,
     notification,
     toggleSound,
@@ -610,6 +689,8 @@ export function useSoundPlayer() {
     setSoundVolume,
     setCharacterVolume,
     resetCharacterVolumes,
+    setSongLoop,
+    resetSongLoops,
     dismissNotification,
   }
 }

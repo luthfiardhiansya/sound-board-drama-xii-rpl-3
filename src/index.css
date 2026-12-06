@@ -1545,6 +1545,133 @@ a:focus-visible {
   color: #fbbf24;
 }
 
+.settings-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.settings-tab-btn {
+  padding: 8px 12px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.settings-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.settings-tab-btn.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.song-loop-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: rgba(17, 28, 41, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.song-loop-row:hover {
+  background-color: rgba(23, 37, 54, 0.88);
+}
+
+.song-loop-row.is-enabled {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.song-loop-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.song-loop-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-loop-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.song-loop-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.song-loop-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.song-loop-badge.is-on {
+  color: var(--accent);
+}
+
+.song-loop-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.song-loop-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  transition: background-color 0.18s ease;
+}
+
+.song-loop-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.song-loop-checkbox:checked + .song-loop-switch {
+  background-color: var(--accent);
+}
+
+.song-loop-checkbox:checked + .song-loop-switch::after {
+  transform: translateX(18px);
+}
+
+.song-loop-checkbox:focus-visible + .song-loop-switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene-transition,
   .toast-container,

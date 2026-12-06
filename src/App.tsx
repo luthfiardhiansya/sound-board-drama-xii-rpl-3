@@ -22,6 +22,7 @@ export function App() {
     activeSoundIds,
     volumes,
     characterVolumes,
+    songLoopOverrides,
     missingSoundIds,
     notification,
     toggleSound,
@@ -29,15 +30,17 @@ export function App() {
     setSoundVolume,
     setCharacterVolume,
     resetCharacterVolumes,
+    setSongLoop,
+    resetSongLoops,
     dismissNotification,
   } = useSoundPlayer()
 
   const activeScene =
     SCENES.find((scene) => scene.id === activeSceneId) ?? SCENES[0]
 
-  const hasCustomCharacterVolumes = Object.values(characterVolumes).some(
-    (vol) => Math.abs(vol - 1) > 0.001,
-  )
+  const hasCustomCharacterVolumes =
+    Object.values(characterVolumes).some((vol) => Math.abs(vol - 1) > 0.001) ||
+    Object.keys(songLoopOverrides).length > 0
 
   const handleSelectScene = (sceneId: string) => {
     setActiveSceneId(sceneId)
@@ -99,8 +102,11 @@ export function App() {
         activeScene={activeScene}
         scenes={SCENES}
         characterVolumes={characterVolumes}
+        songLoopOverrides={songLoopOverrides}
         onChangeCharacterVolume={setCharacterVolume}
         onResetAll={resetCharacterVolumes}
+        onToggleSongLoop={setSongLoop}
+        onResetSongLoops={resetSongLoops}
         onClose={() => setIsSettingsOpen(false)}
       />
 

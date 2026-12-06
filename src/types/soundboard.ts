@@ -35,6 +35,7 @@ export interface SoundItem {
   stopButtonOnly?: boolean
   retriggerOnPress?: boolean
   hasVolumeControl?: boolean
+  loop?: boolean
   channel?: 'primary' | 'sfx' | 'overlay'
   disabled?: boolean
 }
