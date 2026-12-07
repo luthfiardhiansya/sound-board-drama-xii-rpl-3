@@ -561,20 +561,6 @@ const SCENE_1_CUES: SceneCueSeed[] = [
     color: 'cyan',
     fileName: 'Maryana bayar sendiri.mp3',
   },
-  {
-    id: 'scene-1-transition-piano',
-    name: 'Transition Piano',
-    category: 'Background Music',
-    audioInfo: 'Piano lembut selama 8–10 detik.',
-    description:
-      'Musik transisi ketika seluruh pemain meninggalkan panggung, properti dipindahkan, dan panggung dipersiapkan untuk Scene 2.',
-    fileName: 'transition-piano.mp3',
-    color: 'white',
-    allowOverlay: true,
-    stopButtonOnly: true,
-    hasVolumeControl: true,
-    loop: true,
-  },
 ]
 
 const SCENE_2_CUES: SceneCueSeed[] = [
@@ -2113,25 +2099,49 @@ export const GLOBAL_SFX: SoundItem[] = [
     stopButtonOnly: true,
     retriggerOnPress: true,
   },
-  ...Array.from({ length: 5 }, (_, index) => {
-    const number = index + 1
-    const fileName = `sfx${number}.mp3`
-    const color = COLOR_ROTATION[(index + 2) % COLOR_ROTATION.length]
-
-    return {
-      id: `global-sfx-${number}`,
-      name: `SFX ${number}`,
-      category: 'Sound Effect',
-      audioInfo: `Efek suara global #${number} (${fileName}).`,
-      description: `Tombol Sound Effect cepat yang selalu tersedia di semua Scene. Masukkan file MP3 ke public/sounds/${GLOBAL_SFX_FOLDER}/${fileName}.`,
-      audioPath: resolveAudioPath(GLOBAL_SFX_FOLDER, fileName),
-      fileName,
-      scene: 'Sound Effect (Semua Scene)',
-      color,
-      hexColor: COLOR_MAP[color],
-      channel: 'sfx' as const,
-      stopButtonOnly: true,
-      retriggerOnPress: true,
-    }
-  }),
+  {
+    id: 'global-sfx-bruh',
+    name: 'bruh',
+    category: 'Sound Effect',
+    audioInfo: 'Efek suara bruh (bruh.mp3).',
+    description: 'Efek suara bruh yang selalu tersedia di semua Scene.',
+    audioPath: resolveAudioPath(GLOBAL_SFX_FOLDER, 'bruh.mp3'),
+    fileName: 'bruh.mp3',
+    scene: 'Sound Effect (Semua Scene)',
+    color: 'red',
+    hexColor: COLOR_MAP.red,
+    channel: 'sfx',
+    stopButtonOnly: true,
+    retriggerOnPress: true,
+  },
+  {
+    id: 'global-sfx-huh',
+    name: 'huh',
+    category: 'Sound Effect',
+    audioInfo: 'Efek suara huh (huh.mp3).',
+    description: 'Efek suara huh yang selalu tersedia di semua Scene.',
+    audioPath: resolveAudioPath(GLOBAL_SFX_FOLDER, 'huh.mp3'),
+    fileName: 'huh.mp3',
+    scene: 'Sound Effect (Semua Scene)',
+    color: 'red',
+    hexColor: COLOR_MAP.red,
+    channel: 'sfx',
+    stopButtonOnly: true,
+    retriggerOnPress: true,
+  },
+  {
+    id: 'global-sfx-akhh',
+    name: 'akhh',
+    category: 'Sound Effect',
+    audioInfo: 'Efek suara akhh (akhh.mp3).',
+    description: 'Efek suara akhh yang selalu tersedia di semua Scene.',
+    audioPath: resolveAudioPath(GLOBAL_SFX_FOLDER, 'akhh.mp3'),
+    fileName: 'akhh.mp3',
+    scene: 'Sound Effect (Semua Scene)',
+    color: 'red',
+    hexColor: COLOR_MAP.red,
+    channel: 'sfx',
+    stopButtonOnly: true,
+    retriggerOnPress: true,
+  },
 ]
