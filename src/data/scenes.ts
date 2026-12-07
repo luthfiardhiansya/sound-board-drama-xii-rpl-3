@@ -1128,7 +1128,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Belajar, tapi besok diulang lagi.',
     color: 'cyan',
-    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mp3',
+    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mpeg',
   },
   {
     id: 'scene-2-fahmi-konsisten',
@@ -1183,7 +1183,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Atau komentar?',
     color: 'cyan',
-    fileName: 'bunga-dukungan atau komentar.mp3',
+    fileName: 'bunga-dukungan atau komentar.mpeg',
   },
   {
     id: 'scene-2-ghaizan-tergantung-hasil',
@@ -1231,7 +1231,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dan jangan lupa, kalau teman berhasil, kita bisa ikut senang tanpa merasa diri kita jadi kurang.',
     color: 'cyan',
-    fileName: 'bunga-dan jangan lupa.mp3',
+    fileName: 'bunga-dan jangan lupa.mpeg',
   },
   {
     id: 'scene-2-ghaizan-foto-dulu',
@@ -1259,7 +1259,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dari tadi lu paling siap kalau urusan kamera—sampai take orang lu tutupin.',
     color: 'cyan',
-    fileName: 'bunga-dari tadi lu yang paling siap.mp3',
+    fileName: 'bunga-dari tadi lu yang paling siap.mpeg',
   },
   {
     id: 'scene-2-fahmi-pilih-sisi-terbaik',
@@ -1380,7 +1380,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Suara berat penuh penghayatan) Kadang hidup membawa kita ke persimpangan yang tak pernah kita duga...',
     color: 'cyan',
-    fileName: 'alqe-kadang hidup.mp3',
+    fileName: 'alqe-kadang hidup.mp4',
   },
   {
     id: 'scene-3-alifhia-pindah-selasar',
@@ -1419,7 +1419,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Menoleh sambil berkacak pinggang) Kalian ini nggak punya apresiasi terhadap seni peran.',
     color: 'cyan',
-    fileName: 'alqe-kalian ini nggak.mp3',
+    fileName: 'alqe-kalian ini nggak.mp4',
   },
   {
     id: 'scene-3-lintang-hilal-tepat-waktu',
@@ -1965,6 +1965,10 @@ const SCENE_4_CUES: SceneCueSeed[] = [
       'Lagu finale saat seluruh pemain + Andra melakukan lipsync haru, membungkuk hormat bersama (Curtain Call), dan prosesi penyerahan 26 bunga (+ 1 cadangan) kepada Kepala Sekolah/Wakil Kepala Sekolah, orang tua/wali, serta kru di balik layar hingga musik selesai.',
     fileName: 'harta-berharga.mp3',
     color: 'pink',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
 ]
 
