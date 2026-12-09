@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { SceneConfig, SoundItem } from '../types/soundboard'
-import { extractCharactersFromScenes } from '../utils/characters'
+import {
+  extractCharactersByScene,
+  getCharacterVolumeKey,
+} from '../utils/characters'
 
 type SettingsTab = 'volumes' | 'loop'
 
@@ -10,7 +13,11 @@ interface CharacterVolumeModalProps {
   scenes: SceneConfig[]
   characterVolumes: Record<string, number>
   songLoopOverrides: Record<string, boolean>
-  onChangeCharacterVolume: (characterName: string, volume: number) => void
+  onChangeCharacterVolume: (
+    sceneName: string,
+    characterName: string,
+    volume: number,
+  ) => void
   onResetAll: () => void
   onToggleSongLoop: (soundId: string, loop: boolean) => void
   onResetSongLoops: () => void
@@ -54,28 +61,40 @@ export function CharacterVolumeModal({
 
   if (!isOpen) return null
 
-  const { activeSceneCharacters, otherCharacters } = extractCharactersFromScenes(
-    scenes,
-    activeScene.id,
+  const charactersByScene = extractCharactersByScene(scenes)
+  const songsByScene = scenes
+    .map((scene) => ({
+      scene,
+      songs: scene.sounds.filter(isLoopableMusicCue),
+    }))
+    .filter((entry) => entry.songs.length > 0)
+
+  const renderSceneHeader = (scene: SceneConfig) => (
+    <div className="settings-scene-header">
+      <span className="char-vol-group-label">
+        {scene.name}
+        {scene.subtitle ? ` — ${scene.subtitle}` : ''}
+      </span>
+      {scene.id === activeScene.id && (
+        <span className="settings-scene-active-badge">Aktif</span>
+      )}
+    </div>
   )
 
-  const activeSceneSongs = activeScene.sounds.filter(isLoopableMusicCue)
-  const otherSceneSongs = scenes
-    .filter((scene) => scene.id !== activeScene.id)
-    .flatMap((scene) => scene.sounds.filter(isLoopableMusicCue))
-
-  const renderCharacterRow = (characterName: string) => {
-    const volume = characterVolumes[characterName] ?? 1
+  const renderCharacterRow = (scene: SceneConfig, characterName: string) => {
+    const key = getCharacterVolumeKey(scene.name, characterName) ?? characterName
+    const volume =
+      characterVolumes[key] ?? characterVolumes[characterName] ?? 1
     const percent = Math.round(volume * 100)
     const statusClass =
       percent > 100 ? 'is-boost' : percent < 100 ? 'is-adjusted' : ''
 
     return (
-      <div key={characterName} className="char-vol-row">
+      <div key={key} className="char-vol-row">
         <div className="char-vol-info">
           <label
             className="char-vol-name"
-            htmlFor={`char-vol-${characterName}`}
+            htmlFor={`char-vol-${scene.id}-${characterName}`}
           >
             {characterName}
           </label>
@@ -85,7 +104,7 @@ export function CharacterVolumeModal({
         </div>
 
         <input
-          id={`char-vol-${characterName}`}
+          id={`char-vol-${scene.id}-${characterName}`}
           type="range"
           className="volume-slider"
           min={0}
@@ -93,15 +112,19 @@ export function CharacterVolumeModal({
           step={10}
           value={percent}
           onChange={(e) =>
-            onChangeCharacterVolume(characterName, Number(e.target.value) / 100)
+            onChangeCharacterVolume(
+              scene.name,
+              characterName,
+              Number(e.target.value) / 100,
+            )
           }
-          aria-label={`Extra volume suara ${characterName}`}
+          aria-label={`Extra volume suara ${characterName} di ${scene.name}`}
         />
       </div>
     )
   }
 
-  const renderSongLoopRow = (sound: SoundItem, showSceneName: boolean) => {
+  const renderSongLoopRow = (sound: SoundItem) => {
     const isLooped =
       sound.id in songLoopOverrides
         ? Boolean(songLoopOverrides[sound.id])
@@ -115,9 +138,7 @@ export function CharacterVolumeModal({
       >
         <div className="song-loop-meta">
           <span className="song-loop-name">{sound.name}</span>
-          <span className="song-loop-sub">
-            {showSceneName ? `${sound.scene} · ${sound.category}` : sound.category}
-          </span>
+          <span className="song-loop-sub">{sound.category}</span>
         </div>
 
         <div className="song-loop-control">
@@ -226,55 +247,25 @@ export function CharacterVolumeModal({
         )}
 
         <div className="settings-modal-body">
-          {activeTab === 'volumes' ? (
-            <>
-              {activeSceneCharacters.length > 0 && (
-                <div className="char-vol-group">
-                  <p className="char-vol-group-label">
-                    Tokoh di {activeScene.name}
-                  </p>
+          {activeTab === 'volumes'
+            ? charactersByScene.map(({ scene, characters }) => (
+                <div key={scene.id} className="char-vol-group settings-scene-section">
+                  {renderSceneHeader(scene)}
                   <div className="char-vol-list">
-                    {activeSceneCharacters.map(renderCharacterRow)}
-                  </div>
-                </div>
-              )}
-
-              {otherCharacters.length > 0 && (
-                <div className="char-vol-group">
-                  <p className="char-vol-group-label">Tokoh Scene Lainnya</p>
-                  <div className="char-vol-list">
-                    {otherCharacters.map(renderCharacterRow)}
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              {activeSceneSongs.length > 0 && (
-                <div className="char-vol-group">
-                  <p className="char-vol-group-label">
-                    Lagu di {activeScene.name}
-                  </p>
-                  <div className="char-vol-list">
-                    {activeSceneSongs.map((sound) =>
-                      renderSongLoopRow(sound, false),
+                    {characters.map((characterName) =>
+                      renderCharacterRow(scene, characterName),
                     )}
                   </div>
                 </div>
-              )}
-
-              {otherSceneSongs.length > 0 && (
-                <div className="char-vol-group">
-                  <p className="char-vol-group-label">Lagu Scene Lainnya</p>
+              ))
+            : songsByScene.map(({ scene, songs }) => (
+                <div key={scene.id} className="char-vol-group settings-scene-section">
+                  {renderSceneHeader(scene)}
                   <div className="char-vol-list">
-                    {otherSceneSongs.map((sound) =>
-                      renderSongLoopRow(sound, true),
-                    )}
+                    {songs.map(renderSongLoopRow)}
                   </div>
                 </div>
-              )}
-            </>
-          )}
+              ))}
         </div>
       </div>
     </div>

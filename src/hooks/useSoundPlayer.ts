@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 import type { SoundItem } from '../types/soundboard'
-import { normalizeCharacterName } from '../utils/characters'
+import {
+  getCharacterVolumeKey,
+  normalizeCharacterName,
+} from '../utils/characters'
 
 export interface SoundNotification {
   id: number
@@ -130,7 +133,12 @@ export function useSoundPlayer() {
     if (!sound) return 1
     const baseVolume = volumesRef.current[sound.id] ?? 1
     const charKey = normalizeCharacterName(sound.character)
-    const charVolume = charKey ? (characterVolumesRef.current[charKey] ?? 1) : 1
+    const sceneCharKey = getCharacterVolumeKey(sound.scene, sound.character)
+    const charVolume = sceneCharKey
+      ? (characterVolumesRef.current[sceneCharKey] ??
+        (charKey ? characterVolumesRef.current[charKey] : undefined) ??
+        1)
+      : 1
     return Math.min(MAX_EXTRA_GAIN, Math.max(0, baseVolume * charVolume))
   }, [])
 
@@ -457,8 +465,8 @@ export function useSoundPlayer() {
   )
 
   const setCharacterVolume = useCallback(
-    (characterName: string, volume: number) => {
-      const key = normalizeCharacterName(characterName)
+    (sceneName: string, characterName: string, volume: number) => {
+      const key = getCharacterVolumeKey(sceneName, characterName)
       if (!key) return
       const clamped = Math.min(MAX_EXTRA_GAIN, Math.max(0, volume))
       const next = { ...characterVolumesRef.current, [key]: clamped }

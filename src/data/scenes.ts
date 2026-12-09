@@ -19,20 +19,6 @@ const COLOR_MAP: Record<ButtonColor, string> = {
   black: '#1f2937',
 }
 
-const COLOR_ROTATION: ButtonColor[] = [
-  'purple',
-  'light-green',
-  'green',
-  'blue',
-  'red',
-  'white',
-  'indigo',
-  'pink',
-  'cyan',
-  'yellow',
-  'black',
-]
-
 function resolveAudioPath(sceneFolder: string, fileName: string): string {
   const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
@@ -87,6 +73,7 @@ const SCENE_1_CUES: SceneCueSeed[] = [
       'Musik Evaluasi berhenti mendadak setelah Reff 1 selesai. Semua pemain membeku sebelum Ikbal masuk membawa es teh.',
     fileName: 'record-scratch.mp3',
     color: 'yellow',
+    
   },
   {
     id: 'scene-1-comedy-background',
@@ -1114,7 +1101,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Belajar, tapi besok diulang lagi.',
     color: 'cyan',
-    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mpeg',
+    fileName: 'bunga-belajar.tapi besok di ulangin lagi.mp3',
   },
   {
     id: 'scene-2-fahmi-konsisten',
@@ -1169,7 +1156,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Atau komentar?',
     color: 'cyan',
-    fileName: 'bunga-dukungan atau komentar.mpeg',
+    fileName: 'bunga-dukungan atau komentar.mp3',
   },
   {
     id: 'scene-2-ghaizan-tergantung-hasil',
@@ -1217,7 +1204,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dan jangan lupa, kalau teman berhasil, kita bisa ikut senang tanpa merasa diri kita jadi kurang.',
     color: 'cyan',
-    fileName: 'bunga-dan jangan lupa.mpeg',
+    fileName: 'bunga-dan jangan lupa.mp3',
   },
   {
     id: 'scene-2-ghaizan-foto-dulu',
@@ -1245,7 +1232,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     description:
       'Dari tadi lu paling siap kalau urusan kamera—sampai take orang lu tutupin.',
     color: 'cyan',
-    fileName: 'bunga-dari tadi lu yang paling siap.mpeg',
+    fileName: 'bunga-dari tadi lu yang paling siap.mp3',
   },
   {
     id: 'scene-2-fahmi-pilih-sisi-terbaik',
@@ -1300,6 +1287,7 @@ const SCENE_2_CUES: SceneCueSeed[] = [
     character: 'Asri',
     description: 'Nah, mulai lagi.',
     color: 'cyan',
+    fileName: 'asri-nah-mulai.mp3'
   },
   {
     id: 'scene-2-ingatlah-hari-ini',
@@ -1366,7 +1354,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Suara berat penuh penghayatan) Kadang hidup membawa kita ke persimpangan yang tak pernah kita duga...',
     color: 'cyan',
-    fileName: 'alqe-kadang hidup.mp4',
+    fileName: 'alqe-kadang hidup.mp3',
   },
   {
     id: 'scene-3-alifhia-pindah-selasar',
@@ -1405,7 +1393,7 @@ const SCENE_3_CUES: SceneCueSeed[] = [
     description:
       '(Menoleh sambil berkacak pinggang) Kalian ini nggak punya apresiasi terhadap seni peran.',
     color: 'cyan',
-    fileName: 'alqe-kalian ini nggak.mp4',
+    fileName: 'alqe-kalian ini nggak.mp3',
   },
   {
     id: 'scene-3-lintang-hilal-tepat-waktu',
@@ -1565,6 +1553,10 @@ const SCENE_3_CUES: SceneCueSeed[] = [
       'M Galih, Jahran, dan Alifhia melakukan lipsync penuh keyakinan tentang keberanian melajukan mimpi dan percaya pada proses diri sendiri. Alqe dan Lintang menyimak sambil memberi gestur dukungan.',
     fileName: 'perahu-kertas.mp3',
     color: 'purple',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
   {
     id: 'scene-3-underscoring-akustik-hangat',
@@ -1708,6 +1700,10 @@ const SCENE_3_CUES: SceneCueSeed[] = [
       'Musik Laskar Pelangi mengecil menjadi iringan piano lembut saat lampu sorot mengarah ke Andra.',
     fileName: 'underscoring-piano-emosional.mp3',
     color: 'white',
+    allowOverlay: true,
+    stopButtonOnly: true,
+    hasVolumeControl: true,
+    loop: true,
   },
 ]
 
